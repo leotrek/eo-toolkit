@@ -2,8 +2,8 @@
 
 ## 0.1.0 — Unreleased
 
-- Added beginner entry steps and labels for multispectral preprocessing (#6) and
-  spectral indices (#11), retaining intermediate full-scope difficulty.
+- Limited roadmap issues to five relevant labels and exactly one colored difficulty;
+  classified open contributions across beginner, intermediate and advanced levels.
 
 - Consolidated 23 planned issues into twelve independent contribution scopes with
   parallel thematic milestones and preserved superseded history.

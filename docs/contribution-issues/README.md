@@ -24,11 +24,13 @@ issues or automatically reopens closed contribution scopes.
 Existing issue numbers and stable HTML markers are preserved. Six open version
 milestones are renamed in place and the transformations category is added; closed
 historical milestones are retained. Thematic milestones are parallel categories.
-Unrelated issue labels remain; obsolete difficulty/good-first-issue labels are
-removed from expanded scopes. Complete scopes remain intermediate or advanced. Issues #6 and #11 also carry
-`beginner` for explicitly documented first-contribution entry steps; the publisher
-preserves these intentional labels. They are not classified as `good first issue`.
-Existing labels are reused; missing required labels are created.
+Managed issues use at most five labels: enhancement, help wanted, two relevant
+technical/domain labels and exactly one difficulty: `🟢 beginner`, `🟡 intermediate`
+or `🔴 advanced`. Issues #6 and #11 are beginner entry contributions; #3 and #8
+are intermediate; the remaining eight scopes are advanced. Beginner scopes retain
+their documented entry steps and full acceptance requirements. The publisher replaces
+labels with the authoritative manifest so obsolete labels cannot accumulate.
+Difficulty colors are green (`2da44e`), yellow (`e4b400`) and red (`d73a49`).
 
 Superseded issues retain their original bodies/history, receive one marked comment
 with replacement links, and close as `not_planned`. A rerun skips identical edits,

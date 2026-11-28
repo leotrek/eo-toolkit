@@ -1,0 +1,254 @@
+[
+  {
+    "number": 23,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "testing",
+      "benchmark",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 22,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "simulation",
+      "validation",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 21,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "geospatial",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 20,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "geospatial",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 19,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "geospatial",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 18,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "geospatial",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 17,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "data-fusion",
+      "geospatial",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 16,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "data-fusion",
+      "optical",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 15,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "data-fusion",
+      "geospatial",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 14,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "wildfire",
+      "🟢 beginner"
+    ]
+  },
+  {
+    "number": 13,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "wildfire",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 12,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "wildfire",
+      "🟢 beginner"
+    ]
+  },
+  {
+    "number": 11,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "optical",
+      "🟢 beginner"
+    ]
+  },
+  {
+    "number": 10,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "geospatial",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 9,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "geospatial",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 8,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "sentinel-2",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 7,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "optical",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 6,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "optical",
+      "🟢 beginner"
+    ]
+  },
+  {
+    "number": 5,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "geospatial",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 4,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "landsat",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 3,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "wildfire",
+      "🟡 intermediate"
+    ]
+  },
+  {
+    "number": 2,
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "sentinel-2",
+      "🔴 advanced"
+    ]
+  },
+  {
+    "number": 1,
+    "state": "closed",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "🔴 advanced"
+    ]
+  }
+]

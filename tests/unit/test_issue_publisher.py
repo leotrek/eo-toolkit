@@ -112,7 +112,11 @@ def remote(tmp_path, monkeypatch):
         comments[number] = [{"body": module.COMMENT_MARKER}]
     timeline = {}
     writes = []
-    labels = {label for i in plan["issues"] for label in i["labels"]} | {"beginner"}
+    labels = {label for i in plan["issues"] for label in i["labels"]} | {
+        "🟢 beginner",
+        "🟡 intermediate",
+        "🔴 advanced",
+    }
 
     def pages(endpoint):
         if "/pulls?" in endpoint:
@@ -175,8 +179,8 @@ def test_title_update_closure_and_relabel_are_idempotent(remote):
     module.publish(apply=True)
     assert issues[2]["title"] == "Implement Sentinel-2 data acquisition"
     assert "good first issue" not in {i["name"] for i in issues[6]["labels"]}
-    assert "beginner" in {i["name"] for i in issues[6]["labels"]}
-    assert "intermediate" in {i["name"] for i in issues[6]["labels"]}
+    assert "🟢 beginner" in {i["name"] for i in issues[6]["labels"]}
+    assert "intermediate" not in {i["name"] for i in issues[6]["labels"]}
     assert issues[7]["state"] == "closed" and issues[7]["state_reason"] == "not_planned"
     assert issues[7]["body"] == "Original history"
     assert len(comments[7]) == 1
@@ -198,3 +202,16 @@ def test_default_is_read_only(remote):
     issues[2]["title"] = "Needs update"
     module.publish()
     assert writes == [] and issues[2]["title"] == "Needs update"
+
+
+def test_manifest_has_bounded_labels_and_all_difficulties():
+    plan = json.loads((ROOT / "docs/contribution-issues/manifest.json").read_text())
+    levels = {"🟢 beginner", "🟡 intermediate", "🔴 advanced"}
+    found = set()
+    for issue in plan["issues"]:
+        labels = set(issue["labels"])
+        assert len(labels) == len(issue["labels"]) <= 5
+        assert len(labels & levels) == 1
+        assert not labels & {"beginner", "intermediate", "advanced"}
+        found |= labels & levels
+    assert found == levels

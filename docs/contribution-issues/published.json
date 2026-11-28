@@ -10,10 +10,8 @@
       "enhancement",
       "help wanted",
       "acquisition",
-      "earth-observation",
       "sentinel-2",
-      "optical",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "EO Data Acquisition",
     "dependencies": []
@@ -29,11 +27,8 @@
       "enhancement",
       "help wanted",
       "acquisition",
-      "earth-observation",
       "landsat",
-      "optical",
-      "thermal",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "EO Data Acquisition",
     "dependencies": []
@@ -49,10 +44,8 @@
       "enhancement",
       "help wanted",
       "acquisition",
-      "earth-observation",
       "wildfire",
-      "thermal",
-      "intermediate"
+      "\ud83d\udfe1 intermediate"
     ],
     "milestone": "EO Data Acquisition",
     "dependencies": []
@@ -68,12 +61,8 @@
       "enhancement",
       "help wanted",
       "preprocessing",
-      "postprocessing",
       "geospatial",
-      "earth-observation",
-      "edge-computing",
-      "space-computing",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "EO Preprocessing",
     "dependencies": []
@@ -89,12 +78,8 @@
       "enhancement",
       "help wanted",
       "preprocessing",
-      "earth-observation",
       "optical",
-      "thermal",
-      "edge-computing",
-      "beginner",
-      "intermediate"
+      "\ud83d\udfe2 beginner"
     ],
     "milestone": "EO Preprocessing",
     "dependencies": []
@@ -110,11 +95,8 @@
       "enhancement",
       "help wanted",
       "preprocessing",
-      "earth-observation",
-      "wildfire",
       "sentinel-2",
-      "optical",
-      "intermediate"
+      "\ud83d\udfe1 intermediate"
     ],
     "milestone": "EO Preprocessing",
     "dependencies": []
@@ -130,11 +112,8 @@
       "enhancement",
       "help wanted",
       "spectral-indices",
-      "earth-observation",
-      "wildfire",
       "optical",
-      "beginner",
-      "intermediate"
+      "\ud83d\udfe2 beginner"
     ],
     "milestone": "Spectral Analysis",
     "dependencies": []
@@ -151,11 +130,7 @@
       "help wanted",
       "preprocessing",
       "geospatial",
-      "earth-observation",
-      "optical",
-      "thermal",
-      "edge-computing",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "Geospatial Transformations",
     "dependencies": []
@@ -172,10 +147,7 @@
       "help wanted",
       "data-fusion",
       "geospatial",
-      "earth-observation",
-      "optical",
-      "thermal",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "Multisensor Data Preparation",
     "dependencies": []
@@ -192,9 +164,7 @@
       "help wanted",
       "postprocessing",
       "geospatial",
-      "earth-observation",
-      "wildfire",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "Geospatial Products",
     "dependencies": []
@@ -211,10 +181,7 @@
       "help wanted",
       "simulation",
       "validation",
-      "earth-observation",
-      "edge-computing",
-      "space-computing",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "Data Replay and Benchmarking",
     "dependencies": []
@@ -231,11 +198,7 @@
       "help wanted",
       "testing",
       "benchmark",
-      "validation",
-      "earth-observation",
-      "edge-computing",
-      "space-computing",
-      "advanced"
+      "\ud83d\udd34 advanced"
     ],
     "milestone": "Data Replay and Benchmarking",
     "dependencies": []

@@ -10,10 +10,8 @@
         "enhancement",
         "help wanted",
         "acquisition",
-        "earth-observation",
         "sentinel-2",
-        "optical",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "EO Data Acquisition",
       "module": "src/eo_toolkit/acquisition/sentinel2",
@@ -41,11 +39,8 @@
         "enhancement",
         "help wanted",
         "acquisition",
-        "earth-observation",
         "landsat",
-        "optical",
-        "thermal",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "EO Data Acquisition",
       "module": "src/eo_toolkit/acquisition/landsat",
@@ -72,10 +67,8 @@
         "enhancement",
         "help wanted",
         "acquisition",
-        "earth-observation",
         "wildfire",
-        "thermal",
-        "intermediate"
+        "🟡 intermediate"
       ],
       "milestone": "EO Data Acquisition",
       "module": "src/eo_toolkit/acquisition/viirs",
@@ -101,12 +94,8 @@
         "enhancement",
         "help wanted",
         "preprocessing",
-        "earth-observation",
         "geospatial",
-        "edge-computing",
-        "space-computing",
-        "postprocessing",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "EO Preprocessing",
       "module": "src/eo_toolkit/preprocessing/tiling",
@@ -132,12 +121,8 @@
         "enhancement",
         "help wanted",
         "preprocessing",
-        "earth-observation",
         "optical",
-        "thermal",
-        "edge-computing",
-        "intermediate",
-        "beginner"
+        "🟢 beginner"
       ],
       "milestone": "EO Preprocessing",
       "module": "src/eo_toolkit/preprocessing/multispectral",
@@ -164,11 +149,8 @@
         "enhancement",
         "help wanted",
         "preprocessing",
-        "earth-observation",
         "sentinel-2",
-        "optical",
-        "wildfire",
-        "intermediate"
+        "🟡 intermediate"
       ],
       "milestone": "EO Preprocessing",
       "module": "src/eo_toolkit/preprocessing/cloud_masking",
@@ -193,11 +175,8 @@
         "enhancement",
         "help wanted",
         "spectral-indices",
-        "earth-observation",
         "optical",
-        "wildfire",
-        "intermediate",
-        "beginner"
+        "🟢 beginner"
       ],
       "milestone": "Spectral Analysis",
       "module": "src/eo_toolkit/spectral/indices",
@@ -230,12 +209,8 @@
         "enhancement",
         "help wanted",
         "preprocessing",
-        "earth-observation",
         "geospatial",
-        "optical",
-        "thermal",
-        "edge-computing",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "Geospatial Transformations",
       "module": "src/eo_toolkit/preprocessing/transformations",
@@ -262,11 +237,8 @@
         "enhancement",
         "help wanted",
         "data-fusion",
-        "earth-observation",
         "geospatial",
-        "optical",
-        "thermal",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "Multisensor Data Preparation",
       "module": "src/eo_toolkit/fusion/multisensor",
@@ -296,10 +268,8 @@
         "enhancement",
         "help wanted",
         "postprocessing",
-        "earth-observation",
         "geospatial",
-        "wildfire",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "Geospatial Products",
       "module": "src/eo_toolkit/postprocessing/features",
@@ -328,11 +298,8 @@
         "enhancement",
         "help wanted",
         "simulation",
-        "earth-observation",
         "validation",
-        "edge-computing",
-        "space-computing",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "Data Replay and Benchmarking",
       "module": "src/eo_toolkit/replay/historical",
@@ -357,12 +324,8 @@
         "enhancement",
         "help wanted",
         "benchmark",
-        "earth-observation",
         "testing",
-        "validation",
-        "edge-computing",
-        "space-computing",
-        "advanced"
+        "🔴 advanced"
       ],
       "milestone": "Data Replay and Benchmarking",
       "module": "benchmarks/eo_processing",

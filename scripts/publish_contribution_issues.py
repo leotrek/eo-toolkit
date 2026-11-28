@@ -19,6 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "docs" / "contribution-issues"
 REPO = "leotrek/eo-toolkit"
 COMMENT_MARKER = "<!-- eo-toolkit-consolidation-v1 -->"
+DIFFICULTY_COLORS = {
+    "🟢 beginner": "2da44e",
+    "🟡 intermediate": "e4b400",
+    "🔴 advanced": "d73a49",
+}
 MILESTONES = {
     "EO Data Acquisition": "Independent Sentinel-2, Landsat and VIIRS acquisition.",
     "EO Preprocessing": "Independent tiling/reconstruction, multispectral processing and masking.",
@@ -226,9 +231,13 @@ def publish(*, apply: bool = False) -> None:
         return
     labels = {i["name"] for i in pages(f"repos/{REPO}/labels?per_page=100")}
     required = {label for item in plan["issues"] for label in item["labels"]}
-    required |= {"beginner", "intermediate", "advanced"}
+    required |= {"🟢 beginner", "🟡 intermediate", "🔴 advanced"}
     for name in sorted(required - labels):
-        request(f"repos/{REPO}/labels", "POST", {"name": name, "color": "1d76db"})
+        request(
+            f"repos/{REPO}/labels",
+            "POST",
+            {"name": name, "color": DIFFICULTY_COLORS.get(name, "1d76db")},
+        )
     milestones = {i["title"]: i for i in pages(f"repos/{REPO}/milestones?state=all&per_page=100")}
     # Reuse six historical milestone identities by renaming open version categories.
     renames = {
@@ -256,14 +265,7 @@ def publish(*, apply: bool = False) -> None:
         current = json.loads(gh("api", f"repos/{REPO}/issues/{number}"))
         if current.get("assignees"):
             raise RuntimeError("Contributor assigned during publication; stopped")
-        expected_labels = sorted(
-            (
-                set(i["name"] for i in current["labels"])
-                - ({"good first issue", "beginner"} - set(item["labels"]))
-            )
-            - ({"intermediate", "advanced"} - set(item["labels"]))
-            | set(item["labels"])
-        )
+        expected_labels = sorted(item["labels"])
         desired = {
             "title": item["title"],
             "body": body_for(item, {}),
@@ -300,10 +302,7 @@ def publish(*, apply: bool = False) -> None:
         current = json.loads(gh("api", f"repos/{REPO}/issues/{item['number']}"))
         assert current["state"] == "open" and current["title"] == item["title"]
         assert current["body"] == body_for(item, {})
-        assert set(item["labels"]) <= {label["name"] for label in current["labels"]}
-        assert not ({"beginner", "good first issue"} - set(item["labels"])) & {
-            i["name"] for i in current["labels"]
-        }
+        assert set(item["labels"]) == {label["name"] for label in current["labels"]}
         assert current["milestone"]["title"] == item["milestone"]
         actual[item["number"]] = current
     closed = []
