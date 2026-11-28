@@ -2,1031 +2,381 @@
   "repository": "leotrek/eo-toolkit",
   "issues": [
     {
-      "key": "eo-roadmap-01",
+      "key": "eo-roadmap-02",
       "ordinal": 1,
-      "title": "Implement a generic STAC catalog client",
+      "number": 2,
+      "title": "Implement Sentinel-2 data acquisition",
       "labels": [
         "enhancement",
         "help wanted",
         "acquisition",
         "earth-observation",
+        "sentinel-2",
+        "optical",
         "advanced"
       ],
-      "milestone": "v0.2.0 EO Acquisition",
-      "motivation": "A provider-independent discovery layer lets EO applications locate observations without coupling the toolkit to a cloud vendor. Lazy catalog traversal limits memory and network use on edge devices.",
-      "objective": "Implement a small STAC API search adapter, with typed, lazy item iteration and explicit provider configuration.",
-      "api": "STACClient(url: str, *, timeout: float = 30, headers: Mapping[str, str] | None = None); client.search(*, collections: Sequence[str], bbox: tuple[float, float, float, float] | None = None, intersects: Mapping[str, object] | None = None, datetime: str | None = None, limit: int = 100, max_items: int | None = None) -> Iterator[pystac.Item]",
-      "module": "src/eo_toolkit/acquisition/stac.py",
-      "functionality": [
-        "Accept STAC API Item Search endpoints and yield PySTAC items; expose asset hrefs, roles, media types, acquisition times and projection properties without downloading pixels. Validate server conformance; fail explicitly for unsupported search capabilities.",
-        "Support collections, WGS84 bbox OR GeoJSON intersects, ISO-8601 instant/interval, pagination, empty results and a strict max_items cap. Preserve item IDs, source links, licenses and all source metadata.",
-        "Use pystac-client rather than implementing STAC parsing. Put pystac-client and transport dependencies in an acquisition extra; document supported STAC versions. Make endpoint and credentials caller supplied; redact authorization and signed query parameters from errors.",
-        "Configure finite timeouts and bounded retries/backoff for transient failures and rate limiting; do not retry invalid queries or authentication failures. Iterate pages lazily; never accumulate an entire catalog."
-      ],
-      "tests": [
-        "Mock STAC HTTP responses for multiple pages, GET/POST next links, filters, missing assets, malformed items, unsupported conformance and empty search.",
-        "Assert max_items stops pagination, credentials are redacted, requests have timeouts, and 401/403/404/429/5xx and exhausted retries become toolkit exceptions. Integration tests use an in-process mock endpoint, never a public service."
-      ],
-      "criteria": [
-        "Search yields typed items lazily with all requested filters and no asset downloads.",
-        "Pagination honors max_items and closes transport resources.",
-        "Invalid requests and service failures produce informative, redacted toolkit errors."
-      ],
+      "milestone": "EO Data Acquisition",
+      "module": "src/eo_toolkit/acquisition/sentinel2",
+      "test_directory": "tests/unit/acquisition/sentinel2",
+      "examples": "examples/acquisition/sentinel2",
+      "documentation": "docs/contributions/acquisition-sentinel2.md",
+      "api": "Sentinel2Client(endpoint: str, *, collection: str, headers=None, timeout=30); search(*, bbox=None, intersects=None, datetime: str, max_cloud_cover=None, bands=None, max_items=None) -> Iterator[AcquisitionRecord]; download(record, destination, *, bands) -> AcquisitionRecord",
       "dependencies": [],
-      "outside": "Static catalog crawling, imagery downloads, provider-specific business logic, STAC server implementation, OAuth UI and a CLI acquisition command.",
-      "references": [
-        "stac"
+      "supersedes": [
+        1
       ],
-      "libraries": "pystac-client/PySTAC plus their HTTP transport, isolated in an acquisition optional extra.",
-      "draft": "docs/contribution-issues/01-eo-roadmap-01.md"
+      "draft": "docs/contribution-issues/01-independent-2.md",
+      "references": [
+        "stac",
+        "s2",
+        "scl"
+      ]
     },
     {
-      "key": "eo-roadmap-02",
+      "key": "eo-roadmap-04",
       "ordinal": 2,
-      "title": "Implement Sentinel-2 imagery acquisition",
+      "number": 4,
+      "title": "Implement Landsat data acquisition",
       "labels": [
         "enhancement",
         "help wanted",
         "acquisition",
         "earth-observation",
-        "advanced",
-        "sentinel-2",
-        "optical"
+        "landsat",
+        "optical",
+        "thermal",
+        "advanced"
       ],
-      "milestone": "v0.2.0 EO Acquisition",
-      "motivation": "Sentinel-2 multispectral surface reflectance supports vegetation, flood and burn assessment. Selecting assets before transfer avoids unnecessary bandwidth and storage on constrained systems.",
-      "objective": "Add a Sentinel-2 L2A adapter for STAC discovery and selective download of original assets.",
-      "api": "Sentinel2Client(stac: STACClient, *, collection: str); client.search(*, bbox, datetime, max_cloud_cover: float | None = None) -> Iterator[pystac.Item]; client.download(item: pystac.Item, destination: Path, *, bands: Sequence[str], include_scl: bool = False) -> AcquisitionResult",
-      "module": "src/eo_toolkit/acquisition/sentinel2.py; reusable download/result types in acquisition/download.py and acquisition/models.py",
-      "functionality": [
-        "Accept a caller-configured STAC collection of Sentinel-2 L2A items; select named bands such as B02/B03/B04/B08/B11/B12 and optional SCL. Document and validate the chosen provider asset-name mapping rather than assuming universal keys.",
-        "Download advertised GeoTIFF/COG or JPEG2000 assets unchanged; return paths and a JSON-serializable manifest with item identity, UTC time, source links, license, native resolution, available scale/offset and asset checksums. Do not pass JP2 through the GeoTIFF-only I/O API.",
-        "Preserve each asset native CRS, transform, nodata and resolution; mixed 10/20/60 m bands remain separate. Distinguish missing cloud-cover metadata from zero; document the inclusion policy.",
-        "Stream HTTP downloads in bounded chunks to temporary sibling files, verify advertised length/checksum where available, and atomically finalize. Refuse accidental overwrites/path traversal, sanitize filenames, support explicit authentication/timeouts/retries, redact secrets and clean incomplete transfers. Share this download utility with Landsat."
+      "milestone": "EO Data Acquisition",
+      "module": "src/eo_toolkit/acquisition/landsat",
+      "test_directory": "tests/unit/acquisition/landsat",
+      "examples": "examples/acquisition/landsat",
+      "documentation": "docs/contributions/acquisition-landsat.md",
+      "api": "LandsatClient(endpoint: str, *, collection: str, headers=None, timeout=30); search(*, bbox=None, intersects=None, datetime: str, max_cloud_cover=None, bands=None, max_items=None) -> Iterator[AcquisitionRecord]; download(record, destination, *, bands) -> AcquisitionRecord",
+      "dependencies": [],
+      "supersedes": [
+        1
       ],
-      "tests": [
-        "Mock L2A STAC items with mixed resolutions, missing bands/SCL, differing asset keys and absent cloud cover; reject L1C or unsupported media types explicitly.",
-        "Mock streaming downloads, truncated content, checksum mismatch, authentication failure and existing destinations. Integration-test discovery to local assets/manifest without internet; use tiny synthetic GeoTIFFs and mocked JP2 byte payloads, not real imagery."
-      ],
-      "criteria": [
-        "Only requested supported assets are downloaded and source georeferencing is unmodified.",
-        "A deterministic manifest records provenance, available radiometric metadata and paths.",
-        "Interrupted transfers leave no apparently complete output and errors contain no secrets."
-      ],
-      "dependencies": [
-        [
-          1,
-          "Required: reuse generic STAC search."
-        ]
-      ],
-      "outside": "Atmospheric correction, resampling, cloud masking, SAFE archive extraction, format conversion and proprietary catalog integration.",
+      "draft": "docs/contribution-issues/02-independent-4.md",
       "references": [
-        "s2",
         "stac",
-        "scl"
-      ],
-      "libraries": "Reuse acquisition extra and streaming HTTP transport; no mandatory sensor SDK or ML dependencies.",
-      "draft": "docs/contribution-issues/02-eo-roadmap-02.md"
+        "landsat"
+      ]
     },
     {
       "key": "eo-roadmap-03",
       "ordinal": 3,
+      "number": 3,
       "title": "Implement VIIRS active fire data acquisition",
       "labels": [
         "enhancement",
         "help wanted",
         "acquisition",
         "earth-observation",
-        "intermediate",
         "wildfire",
-        "thermal"
+        "thermal",
+        "intermediate"
       ],
-      "milestone": "v0.2.0 EO Acquisition",
-      "motivation": "VIIRS active-fire detections provide compact observations useful to wildfire intelligence. They are point detections with thermal attributes, not thermal raster scenes, and should remain usable without a large dataframe stack.",
-      "objective": "Implement a typed streaming NASA FIRMS VIIRS active-fire client with CSV ingestion and normalized UTC records.",
-      "api": "FIRMSClient(map_key: str, *, timeout: float = 30); client.fetch_viirs(*, bbox: tuple[float, float, float, float], start: date, end: date, source: str) -> Iterator[FireDetection]; write_detections_csv(records: Iterable[FireDetection], destination: Path) -> None",
-      "module": "src/eo_toolkit/acquisition/viirs.py; FireDetection in the same module or acquisition/models.py",
-      "functionality": [
-        "Accept supported FIRMS VIIRS source identifiers and a caller-supplied MAP_KEY; validate source, WGS84 bbox and inclusive date interval. Split requests according to documented provider date-span/availability limits, cap retries and honor rate-limit responses.",
-        "Read FIRMS CSV incrementally using csv; preserve original source/satellite, latitude/longitude, confidence category, FRP and brightness fields/units, day/night indicator and UTC acquisition datetime. Parse HHMM as zero-padded text, including leading zeros; represent missing optional values explicitly.",
-        "Output typed FireDetection records and an optional normalized CSV with documented schema and source provenance. Keep WGS84 lon/lat as explicit point coordinates; do not invent raster CRS, pixels or detection footprint polygons.",
-        "Use bounded HTTP streaming, no mandatory pandas/GeoPandas. Redact MAP_KEY even when embedded in URL paths. Validate malformed rows and define fail-fast or explicit skip-with-diagnostic policy; prevent duplicates at split boundaries using a documented observation key and bounded deduplication."
-      ],
-      "tests": [
-        "Synthetic CSV with midnight/leading-zero times, missing values, confidence strings, invalid coordinates, duplicate observations, malformed headers and empty responses.",
-        "Mock source validation, chunked date queries, authentication/rate-limit failures and network timeout. Integration-test CSV round trip and UTC ordering with no API key or external service."
-      ],
-      "criteria": [
-        "Requested dates and spatial bounds are correctly represented and UTC parsing is deterministic.",
-        "Streaming records retain source field meaning and units without treating detections as imagery.",
-        "Secrets are redacted and date-split duplicates are handled predictably."
-      ],
+      "milestone": "EO Data Acquisition",
+      "module": "src/eo_toolkit/acquisition/viirs",
+      "test_directory": "tests/unit/acquisition/viirs",
+      "examples": "examples/acquisition/viirs",
+      "documentation": "docs/contributions/acquisition-viirs.md",
+      "api": "FIRMSClient(map_key: str | None = None, *, timeout=30); fetch_viirs(*, bbox, start, end, source, confidence=None, filters=None) -> Iterator[FireDetection]; write_detections_csv(records, destination) -> None; write_detections_geojson(records, destination) -> None",
       "dependencies": [],
-      "outside": "Raw VIIRS radiance/thermal swath download, rasterization, fire detection models, fire spread prediction and GeoJSON serialization (separate issue).",
+      "supersedes": [],
+      "draft": "docs/contribution-issues/03-independent-3.md",
       "references": [
         "viirs",
-        "datetime"
-      ],
-      "libraries": "Standard-library csv/datetime and the documented acquisition HTTP extra; no dataframe requirement.",
-      "draft": "docs/contribution-issues/03-eo-roadmap-03.md"
-    },
-    {
-      "key": "eo-roadmap-04",
-      "ordinal": 4,
-      "title": "Implement Landsat imagery acquisition",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "acquisition",
-        "earth-observation",
-        "advanced",
-        "landsat",
-        "optical",
-        "thermal"
-      ],
-      "milestone": "v0.2.0 EO Acquisition",
-      "motivation": "Landsat surface reflectance and surface temperature support long-term EO analysis. Selective transfer keeps historical processing feasible on modest hardware.",
-      "objective": "Add a STAC-based Landsat 8/9 Collection 2 Level-2 acquisition adapter with explicit product validation and selective asset download.",
-      "api": "LandsatClient(stac: STACClient, *, collection: str); client.search(*, bbox, datetime, max_cloud_cover: float | None = None) -> Iterator[pystac.Item]; client.download(item: pystac.Item, destination: Path, *, assets: Sequence[str]) -> AcquisitionResult",
-      "module": "src/eo_toolkit/acquisition/landsat.py; reuse acquisition/download.py and acquisition/models.py",
-      "functionality": [
-        "Start with Landsat 8/9 Collection 2 Level-2 surface reflectance, QA_PIXEL and surface temperature where actually available. Validate processing level and distinguish products without valid temperature; do not silently synthesize missing assets.",
-        "Input is configured STAC items/queries; outputs are original GeoTIFF/COG files plus an acquisition manifest. Select provider asset keys explicitly and record mapping to physical bands, acquisition time, item identity and licensing.",
-        "Preserve CRS, grid, nodata, native units and available scale/offset metadata. Do not apply reflectance or temperature scaling during download; record it for subsequent processing, including additive offsets.",
-        "Reuse bounded streaming downloads, checksum/length validation, safe filenames, finite timeouts, bounded retries, secret redaction and temporary-file finalization from the Sentinel-2 shared helper. Keep provider configuration outside core I/O."
-      ],
-      "tests": [
-        "Synthetic STAC fixtures for Landsat 8 and 9, L2SP/L2SR distinctions, missing thermal/QA assets, absent cloud cover and explicit asset order.",
-        "Offline mocked acquisition round trip with tiny GeoTIFF bytes, preserved checksums/metadata, failed transfer cleanup, authentication failures and overwrite protection."
-      ],
-      "criteria": [
-        "Configured Landsat 8/9 L2 products are discovered and only selected available assets are transferred.",
-        "Manifest records radiometric scale/offset and provenance without modifying pixels.",
-        "Unavailable temperature and unsupported product variants fail informatively."
-      ],
-      "dependencies": [
-        [
-          1,
-          "Required: STAC search."
-        ],
-        [
-          2,
-          "Required: shared streaming downloader and acquisition manifest contract; sensor adapter itself is not reused."
-        ]
-      ],
-      "outside": "Landsat 1\u20137, atmospheric correction, brightness-temperature conversion, QA masking, pan sharpening and provider-specific account provisioning.",
-      "references": [
-        "landsat",
-        "stac"
-      ],
-      "libraries": "Reuse acquisition optional extra and shared HTTP helper; avoid a mandatory Landsat-specific SDK.",
-      "draft": "docs/contribution-issues/04-eo-roadmap-04.md"
+        "datetime",
+        "geojson"
+      ]
     },
     {
       "key": "eo-roadmap-05",
-      "ordinal": 5,
-      "title": "Implement memory-efficient raster tiling",
+      "ordinal": 4,
+      "number": 5,
+      "title": "Implement memory-efficient raster tiling and reconstruction",
       "labels": [
         "enhancement",
         "help wanted",
         "preprocessing",
         "earth-observation",
-        "intermediate",
         "geospatial",
         "edge-computing",
-        "space-computing"
+        "space-computing",
+        "postprocessing",
+        "advanced"
       ],
-      "milestone": "v0.3.0 EO Preprocessing",
-      "motivation": "Bounded tile processing makes large optical and thermal rasters manageable on edge and space computers. Stable pixel locations also enable later reconstruction.",
-      "objective": "Implement a lazy deterministic iterator over raster windows with optional overlap and correct per-tile metadata.",
-      "api": "iter_tiles(path: PathInput, *, tile_size: tuple[int, int], overlap: tuple[int, int] = (0, 0), bands: Sequence[int] | None = None) -> Iterator[RasterTile]; RasterTile includes data, metadata, source_window and source grid identity",
-      "module": "src/eo_toolkit/preprocessing/tiling.py; typed RasterTile record in that module",
-      "functionality": [
-        "Define tile_size and overlap as (height, width) in pixels. Traverse row-major with stride tile_size - overlap; clip boundary tiles to source extent, without implicit padding. Validate positive sizes and 0 <= overlap < tile_size on both axes.",
-        "Input local GeoTIFF; output one band-first NumPy tile plus RasterMetadata and source Window at a time. Reuse io read/metadata primitives, but keep a dataset open across iteration rather than reopening for every tile. Close resources on exhaustion, errors and explicit generator close.",
-        "Record stable source CRS/transform/dimensions and requested band order for reconstruction, with a lightweight grid identity that excludes credentials. Preserve nodata and band descriptions and update tile transform, bounds and dimensions.",
-        "Never materialize all tiles or a full raster. Document peak tile allocation and underlying GDAL block-cache effects; retaining yielded tiles is the caller responsibility."
-      ],
-      "tests": [
-        "Tiny odd-sized multi-band raster with exact and clipped boundaries, overlap, tiles larger than image, single pixel and rotated transform.",
-        "Assert complete coverage and deterministic windows; record read calls to ensure window-bounded requests. Verify early-close cleanup, band descriptions, nodata and invalid tile settings. Integrate tile writes and reads without a reconstruction algorithm."
-      ],
-      "criteria": [
-        "Every source pixel is covered and each tile transform equals the source window transform.",
-        "Iterator reads no complete image and does not retain previous pixel arrays.",
-        "Clipped edge behavior, overlap and generator lifecycle are tested."
-      ],
+      "milestone": "EO Preprocessing",
+      "module": "src/eo_toolkit/preprocessing/tiling",
+      "test_directory": "tests/unit/preprocessing/tiling",
+      "examples": "examples/preprocessing/tiling",
+      "documentation": "docs/contributions/preprocessing-tiling.md",
+      "api": "iter_tiles(path, *, tile_size: tuple[int, int], overlap=(0, 0), bands=None) -> Iterator[RasterTile]; reconstruct_tiles(tiles: Iterable[RasterTile], destination, *, target: RasterMetadata, aggregation=\"error\", categorical=False) -> RasterMetadata",
       "dependencies": [],
-      "outside": "Image pyramids, distributed execution, padded halos, augmentation, model inference and tile reconstruction.",
+      "supersedes": [
+        18
+      ],
+      "draft": "docs/contribution-issues/04-independent-5.md",
       "references": [
         "window"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/05-eo-roadmap-05.md"
+      ]
     },
     {
       "key": "eo-roadmap-06",
-      "ordinal": 6,
-      "title": "Implement multispectral band selection",
+      "ordinal": 5,
+      "number": 6,
+      "title": "Implement multispectral image preprocessing",
       "labels": [
         "enhancement",
         "help wanted",
         "preprocessing",
         "earth-observation",
-        "beginner",
-        "optical",
-        "good first issue"
-      ],
-      "milestone": "v0.3.0 EO Preprocessing",
-      "motivation": "Applications need an explicit, reproducible band order. The I/O layer already reads numbered bands; a small semantic wrapper can add named selection without duplicating raster reads.",
-      "objective": "Add a selection utility that resolves explicit band names and indices to existing selected-band I/O.",
-      "api": "select_bands(path: PathInput, bands: Sequence[int | str], *, band_map: Mapping[str, int] | None = None, window: Window | None = None) -> tuple[NDArray, RasterMetadata]",
-      "module": "src/eo_toolkit/preprocessing/bands.py",
-      "functionality": [
-        "Accept local GeoTIFF, nonempty requested band order, optional caller-provided name-to-1-based-index map and optional integer Window; return the existing (array, metadata) contract.",
-        "Resolve names only from an explicit map or unambiguous nonempty source descriptions; reject missing/ambiguous names, mixed conflicting maps, invalid indices and duplicate requested bands with clear errors. Do not infer a satellite from filenames.",
-        "Delegate pixel reads to io.read_geotiff(bands=..., window=...). Preserve selected descriptions, dtype, nodata, CRS and window transform; output count follows selection.",
-        "Read only selected bands/window and avoid extra copies or full-image reads. Document that caller band maps are trusted semantic input, not automatic physical wavelength discovery."
-      ],
-      "tests": [
-        "Synthetic raster with known pixel values/descriptions; test numeric, named and mixed order, explicit mapping, absent/duplicate descriptions, duplicates and unknown names.",
-        "Verify selected window metadata and exact arrays, invalid map values and unchanged source file. Integration test passes selected result to write_geotiff."
-      ],
-      "criteria": [
-        "Requested bands appear in exact caller order with matching metadata.",
-        "Named selection rejects ambiguity and reuses existing selected-band I/O.",
-        "No acquisition or sensor-specific dependencies are introduced."
-      ],
-      "dependencies": [],
-      "outside": "Acquisition, resampling, automatic sensor recognition, wavelength interpolation and spectral index computation.",
-      "references": [
-        "window"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/06-eo-roadmap-06.md"
-    },
-    {
-      "key": "eo-roadmap-07",
-      "ordinal": 7,
-      "title": "Implement EO raster normalization",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "preprocessing",
-        "earth-observation",
-        "intermediate",
         "optical",
         "thermal",
-        "edge-computing"
+        "edge-computing",
+        "intermediate",
+        "beginner"
       ],
-      "milestone": "v0.3.0 EO Preprocessing",
-      "motivation": "Numerically comparable rasters support downstream EO methods, but invalid pixels and per-band physical scales must not be lost. Bounded processing matters more than global in-memory convenience.",
-      "objective": "Implement explicit per-band min-max and z-score normalization for arrays and windowed GeoTIFF files.",
-      "api": "normalize_array(data: NDArray, metadata: RasterMetadata, *, method: Literal[\"minmax\", \"zscore\"], statistics: NormalizationStatistics | None = None) -> tuple[NDArray, RasterMetadata, NormalizationStatistics]; normalize_raster(source: PathInput, destination: PathInput, *, method, window_size=(512, 512), statistics=None) -> NormalizationStatistics",
-      "module": "src/eo_toolkit/preprocessing/normalization.py",
-      "functionality": [
-        "Accept band-first numeric arrays and matching metadata, or local GeoTIFF paths. Return float32 normalized data with NaN nodata, unchanged grid and descriptions indicating normalization; keep method, original units and statistics in a separate JSON-serializable provenance record.",
-        "Min-max is (x-min)/(max-min); z-score is (x-mean)/std with population standard deviation. Use per-band valid pixels, excluding nodata, masks, NaN and infinity. Document constant-band output zero for valid pixels and an explicit all-invalid band error.",
-        "Allow caller-supplied per-band statistics for comparable scenes; do not silently clip values outside the fitted min/max. Separate numerical normalization from sensor radiometric scale/offset calibration.",
-        "File processing uses bounded windows and a stable streaming statistics pass followed by a writing pass, with float64 accumulators. Do not concatenate tiles or call read() without a window. Preserve source grid and refuse accidental output overwrite."
-      ],
-      "tests": [
-        "Known arrays for both formulas, integer promotion, per-band statistics, constant/all-invalid bands, finite/NaN nodata and extreme values.",
-        "Compare full-array and multiple-window file outputs/statistics within documented tolerance; supplied statistics must yield consistent output across scene partitions. Verify metadata and bounded read sizes."
-      ],
-      "criteria": [
-        "Both methods match hand-computed valid-pixel values and exclude invalid samples.",
-        "Windowed results agree with array results without whole-raster allocation.",
-        "Statistics/provenance serialize to JSON and support reuse on another scene."
-      ],
+      "milestone": "EO Preprocessing",
+      "module": "src/eo_toolkit/preprocessing/multispectral",
+      "test_directory": "tests/unit/preprocessing/multispectral",
+      "examples": "examples/preprocessing/multispectral",
+      "documentation": "docs/contributions/preprocessing-multispectral.md",
+      "api": "select_bands(data, metadata, bands, *, band_map=None) -> tuple[NDArray, RasterMetadata]; preprocess_array(data, metadata, *, bands=None, scale=None, offset=None, method=None, statistics=None, clip=None) -> PreprocessingResult; preprocess_raster(source, destination, *, window_size=(512,512), **options) -> PreprocessingResult",
       "dependencies": [],
-      "outside": "Histogram equalization, percentile fitting, ML-specific normalization, atmospheric correction and sensor calibration.",
-      "references": [
-        "numpy",
-        "window"
+      "supersedes": [
+        7
       ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/07-eo-roadmap-07.md"
+      "draft": "docs/contribution-issues/05-independent-6.md",
+      "references": [
+        "window",
+        "numpy"
+      ]
     },
     {
       "key": "eo-roadmap-08",
-      "ordinal": 8,
-      "title": "Implement Sentinel-2 cloud and cloud-shadow masking",
+      "ordinal": 6,
+      "number": 8,
+      "title": "Implement cloud and cloud-shadow masking",
       "labels": [
         "enhancement",
         "help wanted",
         "preprocessing",
         "earth-observation",
-        "intermediate",
         "sentinel-2",
         "optical",
-        "wildfire"
+        "wildfire",
+        "intermediate"
       ],
-      "milestone": "v0.3.0 EO Preprocessing",
-      "motivation": "Clouds and their shadows can mimic vegetation or burn changes. L2A scene classification provides an interpretable lightweight mask without an ML runtime.",
-      "objective": "Derive a configurable validity mask from a supplied Sentinel-2 L2A Scene Classification Layer (SCL) and apply it to aligned reflectance data.",
-      "api": "scl_valid_mask(scl: NDArray, *, excluded_classes: Sequence[int] = (0, 1, 3, 8, 9, 10)) -> NDArray[np.bool_]; apply_scl_mask(data: NDArray, metadata: RasterMetadata, scl: NDArray, scl_metadata: RasterMetadata, *, excluded_classes=(0, 1, 3, 8, 9, 10)) -> tuple[NDArray, RasterMetadata]",
-      "module": "src/eo_toolkit/preprocessing/cloud_masking.py",
-      "functionality": [
-        "Input categorical SCL array/metadata and aligned multispectral arrays, with an example reading GeoTIFFs via io. Mask no-data, saturated/defective, shadow, medium/high cloud and cirrus by default; document the configurable snow/ice and low-probability policies with verified class meanings.",
-        "Return a boolean valid mask (True means usable); applying it yields float32 reflectance with NaN nodata, preserving existing invalidity, CRS, transform, dimensions and descriptions. Do not confuse mask polarity with Rasterio feature masks.",
-        "Reject grid mismatches instead of aligning implicitly. SCL often differs from reflectance resolution: direct users to nearest-neighbor resampling; reject fractional or unknown class codes and missing SCL explicitly.",
-        "Use vectorized NumPy membership/boolean operations on caller-sized windows; support tile-wise use with identical results. Explain that SCL is a supplied product, not a newly implemented cloud detector."
-      ],
-      "tests": [
-        "Synthetic raster containing every documented SCL class, custom exclusions, preexisting nodata, unknown classes, shape/CRS/transform mismatch and all-cloud windows.",
-        "Offline integration reads tiny aligned reflectance/SCL GeoTIFFs, applies the mask and writes output; demonstrate nearest-neighbor alignment of a coarse SCL using the resampling API."
-      ],
-      "criteria": [
-        "Default clouds/shadows and invalid source pixels are excluded with documented polarity.",
-        "Grid mismatches fail before pixel operations; categorical alignment uses nearest neighbor.",
-        "Tile-wise and whole-array application agree and georeferencing is preserved."
-      ],
-      "dependencies": [
-        [
-          9,
-          "Required for integration example with different SCL/reflectance resolutions; masking kernel itself accepts only aligned inputs."
-        ]
-      ],
-      "outside": "s2cloudless/ML models, cloud-shadow projection, atmospheric correction, acquisition and automatic morphological dilation.",
+      "milestone": "EO Preprocessing",
+      "module": "src/eo_toolkit/preprocessing/cloud_masking",
+      "test_directory": "tests/unit/preprocessing/cloud_masking",
+      "examples": "examples/preprocessing/cloud_masking",
+      "documentation": "docs/contributions/preprocessing-cloud_masking.md",
+      "api": "scl_masks(scl, *, excluded_classes=(0,1,3,8,9,10)) -> MaskResult; apply_scl_mask(data, metadata, scl, scl_metadata, *, excluded_classes=(0,1,3,8,9,10), align=False) -> MaskedRasterResult",
+      "dependencies": [],
+      "supersedes": [],
+      "draft": "docs/contribution-issues/06-independent-8.md",
       "references": [
         "scl",
         "resample"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/08-eo-roadmap-08.md"
-    },
-    {
-      "key": "eo-roadmap-09",
-      "ordinal": 9,
-      "title": "Implement multispectral raster resampling",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "preprocessing",
-        "earth-observation",
-        "intermediate",
-        "geospatial",
-        "optical",
-        "thermal"
-      ],
-      "milestone": "v0.3.0 EO Preprocessing",
-      "motivation": "EO bands often have different pixel sizes. Explicit same-CRS resampling makes their grids usable together without pretending that interpolated pixels add information.",
-      "objective": "Implement a local GeoTIFF resampling utility for an explicitly defined destination grid in the same CRS.",
-      "api": "resample_raster(source: PathInput, destination: PathInput, *, target: RasterMetadata, resampling: Resampling, categorical: bool = False, warp_mem_limit_mb: int = 64) -> RasterMetadata",
-      "module": "src/eo_toolkit/preprocessing/resampling.py",
-      "functionality": [
-        "Input/output local GeoTIFF and a destination grid contract; use target CRS/transform/width/height only, deriving output count/descriptions from source. Require source and target CRS equivalence; route CRS changes to reprojection rather than duplicating that API.",
-        "Support nearest, bilinear, cubic and average using Rasterio/GDAL. Require an explicit method; categorical=True permits nearest only. Preserve integer class dtype for nearest and choose/document float32 for continuous interpolation unless a safe explicit dtype is agreed.",
-        "Propagate source validity into destination nodata, including uncovered pixels; require explicit resolution of sources with internal masks but no numeric nodata. Update output dtype, nodata, bounds and resolution consistently; never use zero as an implicit missing-data value.",
-        "Use dataset-band warping or bounded destination windows and a configurable positive GDAL warp memory limit. Preserve band order/descriptions, refuse overwrite and wrap Rasterio failures. Scope is a single source grid, not multisensor matching."
-      ],
-      "tests": [
-        "Synthetic constant/gradient rasters for up/downsampling, known nearest and average results, categorical integrity and requested dimensions/extents.",
-        "Cover nodata islands, uncovered destination areas, multiple bands, invalid memory limits, missing/mismatched CRS and rotated grids or an explicit tested rejection. Assert no full source NumPy allocation; GeoTIFF round-trip metadata."
-      ],
-      "criteria": [
-        "All supported methods produce the requested same-CRS grid and documented dtype.",
-        "Categorical output creates no new class values and invalid pixels remain invalid.",
-        "Configured memory bound is passed to the warp operation and read behavior is bounded."
-      ],
-      "dependencies": [],
-      "outside": "Changing CRS, automatic grid selection, pan sharpening, super-resolution and scientific fusion.",
-      "references": [
-        "resample",
-        "warp"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/09-eo-roadmap-09.md"
-    },
-    {
-      "key": "eo-roadmap-10",
-      "ordinal": 10,
-      "title": "Implement raster reprojection utilities",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "preprocessing",
-        "earth-observation",
-        "advanced",
-        "geospatial",
-        "edge-computing"
-      ],
-      "milestone": "v0.3.0 EO Preprocessing",
-      "motivation": "Multisensor and regional EO products require well-defined CRS transformations. Delegating numerical warping to GDAL avoids custom projection code and helps control working memory.",
-      "objective": "Implement explicit GeoTIFF reprojection with either a supplied destination grid or a calculated grid.",
-      "api": "reproject_raster(source: PathInput, destination: PathInput, *, dst_crs: CRS, target: RasterMetadata | None = None, resolution: float | tuple[float, float] | None = None, resampling: Resampling = Resampling.nearest, warp_mem_limit_mb: int = 64) -> RasterMetadata",
-      "module": "src/eo_toolkit/preprocessing/reprojection.py; share a private warp helper with preprocessing/resampling.py",
-      "functionality": [
-        "Use rasterio.warp.calculate_default_transform and reproject; source/output are local GeoTIFFs. Accept target grid OR resolution, never conflicting definitions; validate target CRS matches dst_crs and explicit dimensions/transform are usable.",
-        "Preserve band count, order and descriptions. Recompute CRS, transform, extent, resolution and dimensions; define interpolation dtype and destination nodata consistently with the resampling API. Missing source CRS must fail, never be guessed.",
-        "Honor source nodata/validity and initialize uncovered pixels as invalid. Document axis-order behavior and limitations near poles/antimeridian, transformation-grid availability and unsupported geometry rather than quietly producing a misleading image.",
-        "Reuse a private bounded GDAL warp helper; expose positive warp memory limit, release datasets on error and refuse accidental overwrites. No whole-raster NumPy buffers or custom projection math."
-      ],
-      "tests": [
-        "Small geographic/projected fixtures with known control points and destination bounds; same-CRS identity and explicit reference-grid cases.",
-        "Test missing/invalid CRS, conflicting target/resolution, invalid resolution, masked/nodata borders, changed pixel size and multiple bands. Compare values/georeferencing against direct Rasterio reference within documented tolerances; instrument bounded behavior."
-      ],
-      "criteria": [
-        "Output is in the requested CRS/grid and metadata agrees with Rasterio control values.",
-        "No-data outside source coverage and source band semantics are preserved.",
-        "Invalid grid requests fail clearly and processing uses the configured memory limit."
-      ],
-      "dependencies": [
-        [
-          9,
-          "Required: share warp/grid-validation semantics and avoid a second resampling implementation."
-        ]
-      ],
-      "outside": "Vector reprojection APIs, CRS definition databases, distributed warping and automatic multisensor alignment.",
-      "references": [
-        "warp",
-        "resample"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/10-eo-roadmap-10.md"
+      ]
     },
     {
       "key": "eo-roadmap-11",
-      "ordinal": 11,
-      "title": "Implement Normalized Difference Vegetation Index (NDVI)",
+      "ordinal": 7,
+      "number": 11,
+      "title": "Implement spectral indices for EO imagery",
       "labels": [
         "enhancement",
         "help wanted",
         "spectral-indices",
         "earth-observation",
-        "beginner",
         "optical",
-        "good first issue"
+        "wildfire",
+        "intermediate",
+        "beginner"
       ],
-      "milestone": "v0.4.0 Spectral Analysis",
-      "motivation": "Normalized Difference Vegetation Index (NDVI) provides a compact EO feature that can be calculated on individual windows using only NumPy. Explicit validity handling is essential for reliable downstream interpretation.",
-      "objective": "Implement the NDVI array kernel and a bounded GeoTIFF convenience function.",
-      "api": "ndvi(nir: NDArray, red: NDArray, *, valid_mask: NDArray | None = None) -> NDArray[np.float32]; ndvi_raster(source: PathInput, destination: PathInput, *, bands: tuple[int, int], window_size=(512, 512)) -> RasterMetadata",
-      "module": "src/eo_toolkit/spectral/ndvi.py; expose public functions from spectral/__init__.py",
-      "functionality": [
-        "Calculate `(nir - red) / (nir + red)` on identically shaped, pre-calibrated reflectance arrays; cast before subtraction/addition to avoid integer overflow. Explicitly distinguish red from NIR; document example Landsat 8/9 and Sentinel-2 band mappings without hardcoding them into numerical code.",
-        "Use float32 output with NaN nodata for masked, non-finite inputs and zero denominators. Explicit boolean valid_mask has True=valid; array callers must encode finite nodata into this mask. Do not blindly clip ratios to [-1, 1] or assume negative calibrated reflectance is impossible.",
-        "File wrapper selects two 1-based bands from one co-registered GeoTIFF, excludes finite/NaN nodata and Rasterio invalid masks, and processes integer windows. Output one float32 GeoTIFF band with source CRS/grid and an index description; refuse missing CRS or output overwrite.",
-        "Input arrays must already have physically correct reflectance scale AND additive offset applied; this issue does not infer calibration from filenames or normalize raw DNs. Reuse a small private normalized-difference helper if already available, without requiring another index issue."
-      ],
-      "tests": [
-        "Hand-computed positive/zero/negative ratios, integer overflow cases, NaN/infinity, finite nodata via valid_mask, zero denominator, shape mismatch and all-invalid arrays.",
-        "Synthetic multi-band GeoTIFF with valid zero reflectance, nodata islands and small uneven windows; compare wrapper with kernel, assert single-band float32 output/CRS/transform/nodata and bounded reads."
-      ],
-      "criteria": [
-        "Numerical values match `(nir - red) / (nir + red)` within a documented float32 tolerance.",
-        "Invalid pixels and zero denominators produce NaN without uncontrolled warnings.",
-        "Windowed GeoTIFF output matches the kernel and preserves the source grid."
-      ],
+      "milestone": "Spectral Analysis",
+      "module": "src/eo_toolkit/spectral/indices",
+      "test_directory": "tests/unit/spectral/indices",
+      "examples": "examples/spectral/indices",
+      "documentation": "docs/contributions/spectral-indices.md",
+      "api": "ndvi(nir, red, *, valid_mask=None) -> NDArray; nbr(nir, swir2, *, valid_mask=None) -> NDArray; ndmi(nir, swir1, *, valid_mask=None) -> NDArray; dnbr(pre_nbr, post_nbr, *, valid_mask=None) -> NDArray; index_raster(source, destination, *, index, bands, window_size=(512,512)) -> RasterMetadata; dnbr_raster(pre_path, post_path, destination, *, pre_time, post_time, window_size=(512,512)) -> RasterMetadata",
       "dependencies": [],
-      "outside": "Acquisition, calibration, resampling, cloud detection, threshold classification, ML and a new CLI subcommand.",
+      "supersedes": [
+        12,
+        13,
+        14
+      ],
+      "draft": "docs/contribution-issues/07-independent-11.md",
       "references": [
         "ndvi",
         "numpy",
-        "window"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/11-eo-roadmap-11.md"
-    },
-    {
-      "key": "eo-roadmap-12",
-      "ordinal": 12,
-      "title": "Implement Normalized Burn Ratio (NBR)",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "spectral-indices",
-        "earth-observation",
-        "beginner",
-        "optical",
-        "wildfire",
-        "good first issue"
-      ],
-      "milestone": "v0.4.0 Spectral Analysis",
-      "motivation": "Normalized Burn Ratio (NBR) provides a compact EO feature that can be calculated on individual windows using only NumPy. Explicit validity handling is essential for reliable downstream interpretation.",
-      "objective": "Implement the NBR array kernel and a bounded GeoTIFF convenience function.",
-      "api": "nbr(nir: NDArray, swir2: NDArray, *, valid_mask: NDArray | None = None) -> NDArray[np.float32]; nbr_raster(source: PathInput, destination: PathInput, *, bands: tuple[int, int], window_size=(512, 512)) -> RasterMetadata",
-      "module": "src/eo_toolkit/spectral/nbr.py; expose public functions from spectral/__init__.py",
-      "functionality": [
-        "Calculate `(nir - swir2) / (nir + swir2)` on identically shaped, pre-calibrated reflectance arrays; cast before subtraction/addition to avoid integer overflow. Use SWIR2, not SWIR1; document example sensor band mappings and that an index alone is not a burn-severity classification.",
-        "Use float32 output with NaN nodata for masked, non-finite inputs and zero denominators. Explicit boolean valid_mask has True=valid; array callers must encode finite nodata into this mask. Do not blindly clip ratios to [-1, 1] or assume negative calibrated reflectance is impossible.",
-        "File wrapper selects two 1-based bands from one co-registered GeoTIFF, excludes finite/NaN nodata and Rasterio invalid masks, and processes integer windows. Output one float32 GeoTIFF band with source CRS/grid and an index description; refuse missing CRS or output overwrite.",
-        "Input arrays must already have physically correct reflectance scale AND additive offset applied; this issue does not infer calibration from filenames or normalize raw DNs. Reuse a small private normalized-difference helper if already available, without requiring another index issue."
-      ],
-      "tests": [
-        "Hand-computed positive/zero/negative ratios, integer overflow cases, NaN/infinity, finite nodata via valid_mask, zero denominator, shape mismatch and all-invalid arrays.",
-        "Synthetic multi-band GeoTIFF with valid zero reflectance, nodata islands and small uneven windows; compare wrapper with kernel, assert single-band float32 output/CRS/transform/nodata and bounded reads."
-      ],
-      "criteria": [
-        "Numerical values match `(nir - swir2) / (nir + swir2)` within a documented float32 tolerance.",
-        "Invalid pixels and zero denominators produce NaN without uncontrolled warnings.",
-        "Windowed GeoTIFF output matches the kernel and preserves the source grid."
-      ],
-      "dependencies": [],
-      "outside": "Acquisition, calibration, resampling, cloud detection, threshold classification, ML and a new CLI subcommand.",
-      "references": [
+        "window",
         "nbr",
-        "numpy",
-        "window"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/12-eo-roadmap-12.md"
-    },
-    {
-      "key": "eo-roadmap-13",
-      "ordinal": 13,
-      "title": "Implement Differenced Normalized Burn Ratio (dNBR)",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "spectral-indices",
-        "earth-observation",
-        "intermediate",
-        "optical",
-        "wildfire"
-      ],
-      "milestone": "v0.4.0 Spectral Analysis",
-      "motivation": "Comparing pre- and post-fire NBR can quantify spectral change. Correct sign, timing and identical grids are necessary before any ecological interpretation.",
-      "objective": "Implement dNBR as pre-fire NBR minus post-fire NBR, with strict raster-grid checks and explicit dates/provenance.",
-      "api": "dnbr(pre_nbr: NDArray, post_nbr: NDArray, *, valid_mask: NDArray | None = None) -> NDArray[np.float32]; dnbr_raster(pre_path: PathInput, post_path: PathInput, destination: PathInput, *, pre_time: datetime, post_time: datetime, window_size=(512, 512)) -> RasterMetadata",
-      "module": "src/eo_toolkit/spectral/dnbr.py",
-      "functionality": [
-        "Accept unscaled floating NBR arrays or two single-band GeoTIFF NBR products; require identical shapes and, for files, equivalent CRS, transform and dimensions using a documented strict tolerance. Reject mismatches instead of warping implicitly.",
-        "Output float32 `pre_nbr - post_nbr`, NaN wherever either observation is invalid; promote before subtraction, do not clip and do not silently multiply by 1000. Document sign and any source NBR scale conversion callers must perform.",
-        "Require timezone-aware pre_time < post_time for file processing; keep timestamps and source identity in a documented sidecar/provenance return, not extra fields silently added to RasterMetadata.",
-        "Read paired windows and write one output band with preserved grid, NaN nodata and dNBR description; preserve no stale NBR band label. Use the NBR API for examples, without reimplementing it."
-      ],
-      "tests": [
-        "Known positive/negative/zero differences; union of invalid masks, scaled-input assumptions, overflow-safe conversion and array shape errors.",
-        "Generate two synthetic dated NBR GeoTIFFs through the NBR API; test shifted/rotated grids, CRS mismatch, out-of-order/naive dates and windowed equality. Validate output metadata and provenance."
-      ],
-      "criteria": [
-        "dNBR uses documented pre-minus-post order with no implicit scaling.",
-        "Mismatched grids or invalid temporal order fail before writing.",
-        "Both source invalidities are preserved and windowed output matches the kernel."
-      ],
-      "dependencies": [
-        [
-          12,
-          "Required: use NBR outputs and examples; alignment is an explicit caller precondition, not an implementation blocker."
-        ]
-      ],
-      "outside": "Burn-severity thresholds/classes, field calibration, automatic pre/post scene selection, reprojection and relative dNBR.",
-      "references": [
         "dnbr",
-        "nbr",
-        "window"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/13-eo-roadmap-13.md"
+        "ndmi"
+      ]
     },
     {
-      "key": "eo-roadmap-14",
-      "ordinal": 14,
-      "title": "Implement Normalized Difference Moisture Index (NDMI)",
+      "key": "eo-roadmap-09",
+      "ordinal": 8,
+      "number": 9,
+      "title": "Implement geospatial raster transformations",
       "labels": [
         "enhancement",
         "help wanted",
-        "spectral-indices",
+        "preprocessing",
         "earth-observation",
-        "beginner",
+        "geospatial",
         "optical",
-        "wildfire",
-        "good first issue"
+        "thermal",
+        "edge-computing",
+        "advanced"
       ],
-      "milestone": "v0.4.0 Spectral Analysis",
-      "motivation": "NDMI provides a vegetation moisture-related spectral feature useful across vegetation and wildfire workflows. A window-sized kernel keeps this feature accessible on small devices.",
-      "objective": "Implement NDMI for calibrated NIR and SWIR1 reflectance with the same validity contract as other normalized-difference indices.",
-      "api": "ndmi(nir: NDArray, swir1: NDArray, *, valid_mask: NDArray | None = None) -> NDArray[np.float32]; ndmi_raster(source: PathInput, destination: PathInput, *, bands: tuple[int, int], window_size=(512, 512)) -> RasterMetadata",
-      "module": "src/eo_toolkit/spectral/ndmi.py; export through spectral/__init__.py",
-      "functionality": [
-        "Compute `(nir - swir1) / (nir + swir1)` after float promotion on equal-shaped arrays. Explicitly use SWIR1, distinguishing this from NBR SWIR2 and green/NIR water-index definitions.",
-        "Input calibrated reflectance; caller applies physical scale and offset before the kernel or file wrapper. Array mask True=valid; finite nodata must be included in it. Exclude non-finite inputs and zero denominators; output float32/NaN without clipping.",
-        "File wrapper accepts one aligned multi-band GeoTIFF and two explicit 1-based bands, reads bounded windows and honors source nodata/internal validity. Write a single-band float32 NDMI GeoTIFF, preserving CRS and grid and replacing dtype/nodata/description.",
-        "Reuse a private normalized-difference helper if present; do not require NDVI/NBR implementation or add new dependencies. Reject mismatched shapes, missing CRS and existing output paths with toolkit errors."
-      ],
-      "tests": [
-        "Hand-computed ratio cases; SWIR1 vs SWIR2 distinction using synthetic bands; invalid-mask union, non-finite inputs, zero denominator and signed/integer arithmetic.",
-        "Synthetic GeoTIFF wrapper round trip with selected bands, nodata and uneven windows; compare array output, preserved georeferencing and bounded pixel reads."
-      ],
-      "criteria": [
-        "NDMI matches the stated NIR/SWIR1 formula and documented band examples.",
-        "Invalid pixels map to NaN and input arrays remain unchanged.",
-        "Windowed file output preserves the grid with correct count/dtype/nodata."
-      ],
+      "milestone": "Geospatial Transformations",
+      "module": "src/eo_toolkit/preprocessing/transformations",
+      "test_directory": "tests/unit/preprocessing/transformations",
+      "examples": "examples/preprocessing/transformations",
+      "documentation": "docs/contributions/preprocessing-transformations.md",
+      "api": "transform_raster(source, destination, *, target: RasterMetadata | None = None, dst_crs=None, resolution=None, resampling=Resampling.nearest, categorical=False, warp_mem_limit_mb=64) -> RasterMetadata",
       "dependencies": [],
-      "outside": "Moisture retrieval calibration, drought/fire risk prediction, acquisition, automatic band discovery and threshold classifiers.",
-      "references": [
-        "ndmi",
-        "numpy",
-        "window"
+      "supersedes": [
+        10
       ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/14-eo-roadmap-14.md"
+      "draft": "docs/contribution-issues/08-independent-9.md",
+      "references": [
+        "resample",
+        "warp"
+      ]
     },
     {
       "key": "eo-roadmap-15",
-      "ordinal": 15,
-      "title": "Implement spatial alignment of multisensor EO imagery",
+      "ordinal": 9,
+      "number": 15,
+      "title": "Implement multisensor EO data preparation",
       "labels": [
         "enhancement",
         "help wanted",
         "data-fusion",
         "earth-observation",
-        "advanced",
         "geospatial",
         "optical",
-        "thermal"
+        "thermal",
+        "advanced"
       ],
-      "milestone": "v0.5.0 Multisensor Fusion",
-      "motivation": "Combining observations requires matching pixel footprints, not merely matching image shape. A reference-grid alignment layer makes this requirement explicit for any sensor.",
-      "objective": "Align one or more local rasters to a caller-selected reference grid by composing existing warp utilities.",
-      "api": "align_rasters(sources: Sequence[PathInput], destinations: Sequence[PathInput], *, reference: PathInput | RasterMetadata, resampling: Sequence[Resampling], warp_mem_limit_mb: int = 64) -> list[RasterMetadata]",
-      "module": "src/eo_toolkit/fusion/alignment.py",
-      "functionality": [
-        "Inputs are GeoTIFF paths and explicit reference path/grid; produce one aligned GeoTIFF per source, preserving individual band counts, descriptions, units and acquisition provenance. Do not concatenate rasters here.",
-        "Output CRS, affine transform, width and height must match the reference within a documented numeric tolerance. Reference metadata supplies spatial grid only, never overwrites source band dtype/count/nodata. Document full-reference extent as the initial coverage policy.",
-        "Require explicit resampling per source; categorical sources use nearest neighbor. Route same-CRS grid changes to resampling and different CRSs to reprojection; preserve validity and mark uncovered reference areas as nodata.",
-        "Process sources sequentially with bounded warp memory; reject missing CRS, duplicate destinations and source/output collisions. Define non-overlapping-source behavior (all-invalid output with a diagnostic) and partial-output cleanup policy."
+      "milestone": "Multisensor Data Preparation",
+      "module": "src/eo_toolkit/fusion/multisensor",
+      "test_directory": "tests/unit/fusion/multisensor",
+      "examples": "examples/fusion/multisensor",
+      "documentation": "docs/contributions/fusion-multisensor.md",
+      "api": "match_observations(primary, secondary, *, tolerance: timedelta, allow_reuse=True) -> Iterator[TemporalMatch]; prepare_multisensor(observations, destination, *, reference: RasterMetadata, band_specs, tolerance, resampling, window_size=(512,512)) -> MultisensorResult",
+      "dependencies": [],
+      "supersedes": [
+        16,
+        17
       ],
-      "tests": [
-        "Synthetic sources with shifted origins, differing resolution/CRS, rotated grids, partial/no overlap and internal nodata; known impulse/coordinate-pattern values.",
-        "Integration verifies exact reference grid for every output, no invented valid pixels, categorical integrity and no whole-raster buffering. Test invalid lists, missing CRS and destination collisions."
-      ],
-      "criteria": [
-        "All output grids match the reference and preserve their own band semantics.",
-        "Same/different CRS paths reuse shared preprocessing APIs without duplicate warp code.",
-        "Coverage and failure policies are documented and tested."
-      ],
-      "dependencies": [
-        [
-          9,
-          "Required: same-CRS resampling."
-        ],
-        [
-          10,
-          "Required: CRS-changing reprojection."
-        ]
-      ],
-      "outside": "Image feature registration, parallax/orthorectification, learned fusion, stacking and automatic target-grid heuristics.",
+      "draft": "docs/contribution-issues/09-independent-15.md",
       "references": [
         "warp",
-        "resample"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/15-eo-roadmap-15.md"
-    },
-    {
-      "key": "eo-roadmap-16",
-      "ordinal": 16,
-      "title": "Implement temporal matching of EO observations",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "data-fusion",
-        "earth-observation",
-        "intermediate",
-        "optical",
-        "thermal"
-      ],
-      "milestone": "v0.5.0 Multisensor Fusion",
-      "motivation": "Observations from different satellites rarely share exact acquisition times. Explicit tolerances and deterministic tie-breaking prevent accidental temporal mismatches without loading imagery.",
-      "objective": "Add metadata-only nearest-time matching for timezone-aware observations.",
-      "api": "match_observations(primary: Iterable[Observation], secondary: Iterable[Observation], *, tolerance: timedelta, allow_reuse: bool = True) -> Iterator[TemporalMatch]; Observation has id, acquired_at and asset references; TemporalMatch includes both observations and signed time_delta",
-      "module": "src/eo_toolkit/fusion/temporal.py; small typed records in that module",
-      "functionality": [
-        "Accept timestamped metadata records (or adapters for STAC/acquisition manifests), not raster pixels. Normalize aware datetimes to UTC; reject naive timestamps and negative tolerances. Define inclusive tolerance and delta as secondary_time - primary_time.",
-        "Match nearest absolute time; break ties by earlier secondary timestamp then stable observation ID. allow_reuse=False uses a documented deterministic greedy policy, not an implied globally optimal assignment.",
-        "Require inputs sorted by (UTC timestamp, ID), validate monotonic order, and use streaming buffers bounded by active tolerance-window density. Document that dense windows may still require memory proportional to their observations. Preserve source records and asset/geospatial references unchanged.",
-        "Emit one result per primary observation with an explicit unmatched state, without performing discovery or I/O. Use standard-library datetime, collections and dataclasses; do not force pandas/xarray dependencies."
-      ],
-      "tests": [
-        "Synthetic records for exact/tolerance-boundary matches, UTC offsets, ties, duplicates, empty streams, no matches and both reuse modes.",
-        "Reject unsorted/naive timestamps and invalid tolerance; verify signed delta, deterministic ties, streaming consumption and preserved asset references. Integrate offline manifest-shaped records from two sensors."
-      ],
-      "criteria": [
-        "All selected matches lie within inclusive tolerance and tie-breaking is reproducible.",
-        "Unmatched records and reuse policy are explicit and covered by tests.",
-        "No raster reads or network calls occur and buffers follow the documented window bound."
-      ],
-      "dependencies": [],
-      "outside": "Spatiotemporal database, interpolation, global assignment optimization, catalog queries and scheduler/runtime integration.",
-      "references": [
-        "datetime"
-      ],
-      "libraries": "Python standard library only; no new runtime dependencies.",
-      "draft": "docs/contribution-issues/16-eo-roadmap-16.md"
-    },
-    {
-      "key": "eo-roadmap-17",
-      "ordinal": 17,
-      "title": "Implement optical and thermal raster stacking",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "data-fusion",
-        "earth-observation",
-        "intermediate",
-        "geospatial",
-        "optical",
-        "thermal"
-      ],
-      "milestone": "v0.5.0 Multisensor Fusion",
-      "motivation": "A co-registered multi-band product can support downstream wildfire and other EO analyses, but stacking must retain physical units and must not imply scientific sensor fusion.",
-      "objective": "Implement bounded concatenation of already aligned optical and thermal raster bands with explicit per-band provenance.",
-      "api": "stack_rasters(sources: Sequence[PathInput], destination: PathInput, *, band_specs: Sequence[BandSpec], dtype: str = \"float32\", window_size=(512, 512)) -> RasterMetadata; BandSpec identifies source index/band, output name, units and optional UTC acquisition time",
-      "module": "src/eo_toolkit/fusion/stacking.py",
-      "functionality": [
-        "Accept aligned local GeoTIFFs and explicit ordered BandSpecs; output one band-first GeoTIFF plus JSON sidecar mapping each band to source, source band, units, available scale/offset and time. Preserve this extra provenance outside RasterMetadata.",
-        "Require equal CRS, transform, width and height and reject mismatches. Use alignment API explicitly in examples. Do not change temperature/reflectance values or apply radiometric conversion implicitly.",
-        "Choose a common safe output dtype (float32 default) with a documented precision/cast policy; exclude each source nodata/mask and write common NaN nodata for floating output. Reject unsafe requested integer conversions rather than dropping invalidity or precision silently.",
-        "Read/write window-by-window, preserve caller band order and descriptions, validate metadata/units count, and refuse source/output collisions and existing destinations. Acquisition times remain per-band, not falsely one common scene time."
-      ],
-      "tests": [
-        "Synthetic aligned optical and thermal rasters with distinct units, dtypes/nodata, known band values and ordering; verify sidecar schema and unmodified sources.",
-        "Reject shifted/same-size-but-different-grid sources, missing CRS, unsafe casting and invalid BandSpecs. Integrate alignment followed by stacking and verify peak reads are window-bounded."
-      ],
-      "criteria": [
-        "Output ordering, values and per-band source/unit/time mapping match BandSpecs.",
-        "Only matching grids stack; source invalidity survives common dtype conversion.",
-        "Windowed output and a reproducible provenance sidecar round-trip successfully."
-      ],
-      "dependencies": [
-        [
-          15,
-          "Required for integration example; core stacking must reject unaligned inputs."
-        ]
-      ],
-      "outside": "Temporal matching logic, physical fusion algorithms, temperature calibration, learned representations and automatic alignment inside stacking.",
-      "references": [
-        "window",
-        "warp"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/17-eo-roadmap-17.md"
-    },
-    {
-      "key": "eo-roadmap-18",
-      "ordinal": 18,
-      "title": "Implement georeferenced tile reconstruction",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "postprocessing",
-        "earth-observation",
-        "advanced",
-        "geospatial",
-        "edge-computing"
-      ],
-      "milestone": "v0.6.0 Geospatial Products",
-      "motivation": "Window processing needs a reliable way to put derived tiles back on their original grid. Reconstruction must handle overlaps and invalid pixels without allocating the full result.",
-      "objective": "Reconstruct GeoTIFF products from typed source-window tiles using an explicit output grid and deterministic overlap policy.",
-      "api": "reconstruct_tiles(tiles: Iterable[RasterTile], destination: PathInput, *, target: RasterMetadata, overlap: Literal[\"error\", \"first\", \"last\"] = \"error\") -> RasterMetadata",
-      "module": "src/eo_toolkit/postprocessing/reconstruction.py",
-      "functionality": [
-        "Input lazy RasterTile objects from tiling (including source Window/grid identity), with possibly processed data and matching tile metadata. Output local GeoTIFF on the explicit target grid, whose count/dtype/nodata describe the derived product.",
-        "Validate each tile integer window, shape, CRS, affine relationship and source grid identity. Support clipped edges, shuffled input order and explicit first/last valid-pixel precedence; overlap=error rejects multiply covered valid pixels. Default never invents averaging.",
-        "Leave gaps as target nodata and return/report missing coverage. Tile nodata must not erase valid pixels under first/last policies. Require representable target nodata when gaps are possible and reject inconsistent dtype/band semantics.",
-        "Use Rasterio window writes; do not collect tiles or allocate a whole output array. For overlap/coverage accounting use a bounded-memory window strategy or disk-backed occupancy raster, documenting disk usage, cleanup and failure/partial-output behavior."
-      ],
-      "tests": [
-        "Round-trip synthetic odd-sized, rotated multi-band rasters through non-overlap tiling and reconstruction; exact values/grid/nodata/descriptions must survive.",
-        "Exercise clipped/shuffled/duplicate/overlapping/missing tiles, first/last nodata precedence, invalid grid identity and early generator failure. Instrument bounded pixel/occupancy allocation and temporary-file cleanup."
-      ],
-      "criteria": [
-        "Non-overlapping complete reconstruction equals the original source values and grid.",
-        "Overlap and gap policies are deterministic, explicit and tested.",
-        "Neither tiles nor output occupancy are accumulated in full RAM."
-      ],
-      "dependencies": [
-        [
-          5,
-          "Required: RasterTile/source-window contract."
-        ]
-      ],
-      "outside": "Weighted blending, seam removal, arbitrary mosaicking across grids, reprojection and distributed tile scheduling.",
-      "references": [
+        "resample",
+        "datetime",
         "window"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/18-eo-roadmap-18.md"
+      ]
     },
     {
       "key": "eo-roadmap-19",
-      "ordinal": 19,
-      "title": "Implement raster mask polygonization",
+      "ordinal": 10,
+      "number": 19,
+      "title": "Implement geospatial feature extraction",
       "labels": [
         "enhancement",
         "help wanted",
         "postprocessing",
         "earth-observation",
-        "intermediate",
         "geospatial",
-        "wildfire"
+        "wildfire",
+        "advanced"
       ],
-      "milestone": "v0.6.0 Geospatial Products",
-      "motivation": "Georeferenced categorical masks often need vector boundaries for mapping and downstream products. Established GDAL extraction avoids custom contour algorithms.",
-      "objective": "Expose typed polygon feature iteration from a categorical mask and its raster metadata.",
-      "api": "polygonize_mask(mask: NDArray, metadata: RasterMetadata, *, valid_mask: NDArray | None = None, connectivity: Literal[4, 8] = 4, include_values: Sequence[int] | None = None) -> Iterator[dict[str, object]]; polygonize_raster(path: PathInput, *, band: int = 1, connectivity=4, include_values=None) -> Iterator[dict[str, object]]",
-      "module": "src/eo_toolkit/postprocessing/polygonization.py",
-      "functionality": [
-        "Accept a single-band bool/integer categorical array with matching RasterMetadata or local categorical GeoTIFF. Use rasterio.features.shapes with the true affine transform and validity mask; no default full-array conversion for the path API.",
-        "Yield GeoJSON-like Feature mappings with class value and stable feature identifier; coordinates remain in source CRS, which must be returned/documented alongside the iterator and never mislabeled RFC 7946 GeoJSON.",
-        "Exclude nodata/invalid pixels, preserve holes and disconnected regions, expose 4/8 connectivity and explicit included classes. Reject continuous float inputs or unsupported dtypes instead of silently quantizing; bool may be converted safely to uint8.",
-        "File iterator should use a Rasterio band source where supported and release datasets on early close. Document that GDAL polygonization memory depends on connected-region complexity and is not strictly bounded by raster window size; avoid naive independent tile polygons and seam artifacts."
-      ],
-      "tests": [
-        "Tiny categorical masks with holes, diagonal adjacency, multi-class regions, nontrivial/rotated affine, nodata and excluded classes.",
-        "Rasterize extracted shapes back to the source grid and compare valid classes; verify areas/bounds in source CRS. Test unsupported types, shape/CRS errors, empty output and early-close lifecycle using offline GeoTIFFs."
-      ],
-      "criteria": [
-        "Round-trip rasterization reproduces included valid classes with documented connectivity.",
-        "Coordinates reflect CRS/transform and holes/nodata are preserved.",
-        "Path API avoids full NumPy read and documents GDAL complexity limits."
-      ],
+      "milestone": "Geospatial Products",
+      "module": "src/eo_toolkit/postprocessing/features",
+      "test_directory": "tests/unit/postprocessing/features",
+      "examples": "examples/postprocessing/features",
+      "documentation": "docs/contributions/postprocessing-features.md",
+      "api": "polygonize_raster(path, *, foreground_classes, connectivity=4) -> Iterator[Feature]; geometry_area(geometry, *, crs, unit=\"m2\", method=\"geodesic\") -> float; extract_features(path, destination, *, foreground_classes, min_area_m2=0, simplify_m=None, metadata=None) -> FeatureSummary",
       "dependencies": [],
-      "outside": "Vector simplification, tile seam merging, geographic area calculation and RFC 7946 file export.",
+      "supersedes": [
+        20,
+        21
+      ],
+      "draft": "docs/contribution-issues/10-independent-19.md",
       "references": [
-        "features"
-      ],
-      "libraries": "NumPy and Rasterio; no new runtime dependency expected.",
-      "draft": "docs/contribution-issues/19-eo-roadmap-19.md"
-    },
-    {
-      "key": "eo-roadmap-20",
-      "ordinal": 20,
-      "title": "Implement geographic area calculation",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "postprocessing",
-        "earth-observation",
-        "intermediate",
-        "geospatial",
-        "wildfire"
-      ],
-      "milestone": "v0.6.0 Geospatial Products",
-      "motivation": "EO products need physically meaningful area in square metres or hectares. Counting degree-space pixels or treating every projected CRS as equal-area can misstate wildfire/flood extent.",
-      "objective": "Implement CRS-aware polygon area calculation with explicit ellipsoidal or suitable equal-area-planar modes.",
-      "api": "geometry_area(geometry: Mapping[str, object], *, crs: CRS, unit: Literal[\"m2\", \"ha\", \"km2\"] = \"m2\", method: Literal[\"geodesic\", \"planar_equal_area\"] = \"geodesic\") -> float; feature_areas(features: Iterable[Mapping[str, object]], *, crs: CRS, unit=\"m2\", method=\"geodesic\") -> Iterator[float]",
-      "module": "src/eo_toolkit/postprocessing/area.py",
-      "functionality": [
-        "Input GeoJSON-like Polygon/MultiPolygon geometries in an explicit CRS, not necessarily RFC 7946 coordinates. Output finite nonnegative areas; support interior rings and multi-part geometries, with 1 ha=10,000 m\u00b2 and 1 km\u00b2=1,000,000 m\u00b2.",
-        "Use PyProj Geod and Transformer with explicit longitude/latitude order for geodesic mode; transform projected inputs back to the CRS geodetic coordinates. Establish ring orientation and hole subtraction explicitly; document geodesic-edge interpretation and densification assumptions for projected straight edges.",
-        "Planar mode must require a documented suitable equal-area projection and convert its coordinate units to metres. Reject geographic-degree planar calculation, unknown CRS and unsuitable projections; do not silently claim distortion-free area for arbitrary projected data.",
-        "Validate geometry structure, finite coordinates and invalid rings; define empty geometry result zero, reject non-polygon types, and document antimeridian/polar/large-hemisphere limitations with explicit rejections when unsupported. Iterate features individually, with no mandatory GeoPandas."
-      ],
-      "tests": [
-        "Known projected equal-area rectangles, ellipsoid reference polygons, holes, reversed orientation, MultiPolygon parts and exact unit conversions.",
-        "Cross-check against independent PyProj reference calculations; test degree-space planar rejection, invalid geometries, empty features and antimeridian policy. Integration accepts synthetic source-CRS feature mappings (polygonization is not a prerequisite)."
-      ],
-      "criteria": [
-        "Square-metre/hectare/km\u00b2 conversion is correct and holes subtract regardless of ring order.",
-        "Geodesic and permitted planar modes meet documented reference tolerances.",
-        "CRS/geometry limitations fail informatively and features process lazily."
-      ],
-      "dependencies": [],
-      "outside": "Raster cell-area grids, burn extent classification, geometry repair, area statistics dashboards and acquisition.",
-      "references": [
+        "features",
         "geod",
         "geojson"
-      ],
-      "libraries": "PyProj in a geospatial optional extra; add Shapely only with a documented validation need and dependency justification.",
-      "draft": "docs/contribution-issues/20-eo-roadmap-20.md"
-    },
-    {
-      "key": "eo-roadmap-21",
-      "ordinal": 21,
-      "title": "Implement GeoJSON export utilities",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "postprocessing",
-        "earth-observation",
-        "intermediate",
-        "geospatial"
-      ],
-      "milestone": "v0.6.0 Geospatial Products",
-      "motivation": "Interoperable vector products need standards-compliant longitude/latitude coordinates and strict JSON, rather than source-CRS coordinates with an obsolete crs member.",
-      "objective": "Write feature iterables to RFC 7946 FeatureCollection files with explicit source CRS and bounded buffering.",
-      "api": "write_geojson(features: Iterable[Mapping[str, object]], destination: PathInput, *, source_crs: CRS, precision: int | None = None) -> None",
-      "module": "src/eo_toolkit/postprocessing/geojson.py",
-      "functionality": [
-        "Accept GeoJSON-like Features with JSON-compatible properties and Polygon/MultiPolygon/Point geometry; require source CRS. Output UTF-8 RFC 7946 FeatureCollection using WGS84 longitude,latitude, no legacy crs member and no NaN/Infinity.",
-        "Use established coordinate transformation (Rasterio transform_geom or optional PyProj) with explicit axis-order semantics. Preserve feature IDs/properties, polygon holes and geometry types; validate structures and finite coordinates before publication.",
-        "Stream the FeatureCollection prefix/features/suffix to a temporary sibling file and replace only after successful completion; refuse an existing destination. Empty input yields a valid empty collection. Explicit precision rounds only when requested and must reject collapsed/invalid rings.",
-        "Document and test antimeridian behavior: split correctly using established tooling or reject crossing geometries with an actionable limitation; never emit an unnoticed world-spanning polygon. Skip collection bbox initially to avoid misleading wrap bounds and extra passes."
-      ],
-      "tests": [
-        "Synthetic point/polygon/multipart features in WGS84 and a projected CRS, holes, IDs, Unicode properties, empty collections and strict JSON parsing.",
-        "Exercise invalid geometry/properties, non-finite values, axis-order control points, generator failure, collapsed precision and antimeridian policy. Integration round-trips a GeoTIFF-derived polygon through polygonization then export; verify no partial final output and lazy consumption."
-      ],
-      "criteria": [
-        "Output parses as a valid FeatureCollection with WGS84 lon/lat and strict JSON.",
-        "IDs, properties and holes survive; unsupported crossing/rounding cases are explicit.",
-        "Input is consumed incrementally and failed exports do not finalize a file."
-      ],
-      "dependencies": [
-        [
-          19,
-          "Required for polygonization-to-export integration example; exporter accepts generic features independently."
-        ]
-      ],
-      "outside": "Shapefile/GeoPackage export, geometry repair/simplification, web maps, area calculations and STAC publishing.",
-      "references": [
-        "geojson",
-        "features"
-      ],
-      "libraries": "Standard-library json and Rasterio transform_geom; reuse optional PyProj only if needed, without requiring GeoPandas.",
-      "draft": "docs/contribution-issues/21-eo-roadmap-21.md"
+      ]
     },
     {
       "key": "eo-roadmap-22",
-      "ordinal": 22,
-      "title": "Implement historical EO dataset replay",
+      "ordinal": 11,
+      "number": 22,
+      "title": "Implement historical EO data replay",
       "labels": [
         "enhancement",
         "help wanted",
         "simulation",
         "earth-observation",
-        "advanced",
         "validation",
         "edge-computing",
-        "space-computing"
+        "space-computing",
+        "advanced"
       ],
-      "milestone": "v0.7.0 Replay and Benchmarking",
-      "motivation": "Replaying a known sequence enables reproducible EO application validation when live satellite access is unavailable, including resource-constrained edge experiments.",
-      "objective": "Implement an offline manifest-driven iterator of historical observation events with optional paced delivery.",
-      "api": "load_replay_manifest(path: PathInput) -> Iterator[ReplayRecord]; replay(records: Iterable[ReplayRecord], *, speed: float | None = None, start: datetime | None = None, end: datetime | None = None, clock: Callable = time.monotonic, sleep: Callable = time.sleep) -> Iterator[ReplayEvent]",
-      "module": "src/eo_toolkit/replay/dataset.py; versioned schema documented in docs/replay.md",
-      "functionality": [
-        "Input versioned JSON Lines manifest of local asset paths, unique observation IDs, timezone-aware acquisition timestamps and sensor/provenance metadata; output typed events in deterministic (UTC time, ID) order. Require sorted input and reject order violations rather than loading and sorting the full dataset.",
-        "Resolve relative assets against the manifest directory with explicit containment policy; reject missing files, malformed schema and duplicate IDs under a documented bounded/on-disk validation strategy. Preserve acquisition provenance/geospatial references; read no pixel arrays during event delivery.",
-        "speed=None replays immediately. Positive finite speed scales observation-time deltas, using monotonic clock for elapsed pacing; inject clock/sleep so tests never wait. Filter inclusive start/end in UTC, preserve equal-time ordering and close resources on early termination.",
-        "Use stdlib JSON/dataclasses/datetime; expose an iterator, not callbacks that create an orchestration engine. Bound manifest processing memory; document any per-record header validation and separate recorded acquisition time from actual delivery time."
-      ],
-      "tests": [
-        "Synthetic JSONL manifests and tiny local GeoTIFFs for ordering, filtering, same-time IDs, UTC offsets, missing assets, invalid schema, duplicates and traversal policy.",
-        "Fake-clock tests for immediate and scaled pacing, delayed consumers, monotonic behavior and early stop; no real sleeps. Integration records event order and verifies unchanged file metadata/content without raster reads."
-      ],
-      "criteria": [
-        "Replaying the same manifest produces identical record order and acquisition times.",
-        "Pacing/filter semantics are verified by a fake clock without wall-time delays.",
-        "Malformed/unsorted/missing-asset inputs fail clearly and no network/runtime is required."
-      ],
+      "milestone": "Data Replay and Benchmarking",
+      "module": "src/eo_toolkit/replay/historical",
+      "test_directory": "tests/unit/replay/historical",
+      "examples": "examples/replay/historical",
+      "documentation": "docs/contributions/replay-historical.md",
+      "api": "load_replay_manifest(path, *, format=None) -> Iterator[ReplayRecord]; replay(records, *, mode=\"step\", speed=1.0, delay=None, start=None, end=None, clock=time.monotonic, sleep=time.sleep, cancelled=None) -> Iterator[ReplayEvent]",
       "dependencies": [],
-      "outside": "Live acquisition, satellite scheduling, distributed simulation, workflow execution, model inference and downloading historical datasets.",
+      "supersedes": [],
+      "draft": "docs/contribution-issues/11-independent-22.md",
       "references": [
         "datetime",
         "time"
-      ],
-      "libraries": "Python standard library; existing I/O only for optional header validation.",
-      "draft": "docs/contribution-issues/22-eo-roadmap-22.md"
+      ]
     },
     {
       "key": "eo-roadmap-23",
-      "ordinal": 23,
-      "title": "Implement EO data processing benchmarks",
+      "ordinal": 12,
+      "number": 23,
+      "title": "Implement EO processing performance benchmarking",
       "labels": [
         "enhancement",
         "help wanted",
         "benchmark",
         "earth-observation",
-        "intermediate",
         "testing",
         "validation",
         "edge-computing",
-        "space-computing"
+        "space-computing",
+        "advanced"
       ],
-      "milestone": "v0.7.0 Replay and Benchmarking",
-      "motivation": "Repeatable time and memory measurements help contributors assess tradeoffs on AMD64/ARM64 and constrained devices without relying on private datasets or hardware.",
-      "objective": "Add an opt-in offline benchmark harness for the current raster foundation and later processing operations, with reproducible machine-readable reports.",
-      "api": "python -m benchmarks.run --scenario io --width 1024 --height 1024 --bands 4 --window-size 256 --repeats 3 --output report.json; run_benchmark(config: BenchmarkConfig) -> BenchmarkReport",
-      "module": "benchmarks/run.py, benchmarks/__init__.py and benchmarks/scenarios.py; docs/benchmarks.md; test harness behavior in tests/integration/test_benchmarks.py",
-      "functionality": [
-        "Generate deterministic synthetic GeoTIFFs using fixed seeds, documented dtype/nodata/CRS/transform and a configurable temporary work directory. Baseline scenarios: header inspection, full/selected-band reads, window iteration and write/read round trip; future algorithms register scenarios only when implemented.",
-        "Report schema version, scenario/parameters, correctness/checksum verification, warmup and repeat counts, per-run wall duration via perf_counter, medians, throughput units, Python/library/GDAL versions, OS and architecture. Never record credentials or machine-identifying hostnames by default.",
-        "Measure process peak RSS with a documented cross-platform method and units; use isolated worker processes per trial to avoid cumulative high-water marks. Report unavailable metrics explicitly. tracemalloc alone does not measure NumPy/GDAL native memory; optional psutil or resource adapters must state sampling/peak limitations.",
-        "No absolute timing pass/fail thresholds in normal CI and no fixed hardware assumptions. Keep default data small, bound configurable sizes and cleanup temporary assets. Add an opt-in manual CI workflow only if it runs offline synthetic scenarios and uploads artifacts without publication."
-      ],
-      "tests": [
-        "Unit-test configuration/schema validation, deterministic generation, aggregation/units, cleanup on failure and unavailable-memory reporting; mocked clocks/metrics avoid unstable performance assertions.",
-        "Offline integration runs tiny CLI benchmark and parses strict JSON, verifies output correctness and isolated trial behavior. Demonstrate an explicit larger local run in docs, not the default test suite."
-      ],
-      "criteria": [
-        "Tiny offline benchmark runs produce reproducible metadata/checksums and valid JSON reports.",
-        "Timing and RSS methodology/units/limitations are explicit and tests avoid speed thresholds.",
-        "Harness works without GPU, credentials, satellite data or mandatory new runtime dependencies."
-      ],
+      "milestone": "Data Replay and Benchmarking",
+      "module": "benchmarks/eo_processing",
+      "test_directory": "tests/unit/benchmarks/eo_processing",
+      "examples": "examples/benchmarks/eo_processing",
+      "documentation": "docs/contributions/eo-processing.md",
+      "api": "python -m benchmarks.eo_processing.run --scenario io --width 1024 --height 1024 --bands 4 --tile-size 256 --warmup 1 --repeats 3 --output report.json; run_benchmark(config: BenchmarkConfig) -> BenchmarkReport",
       "dependencies": [],
-      "outside": "Performance claims for untested devices, implementing new EO algorithms, distributed benchmark infrastructure, ML benchmarks and CI timing gates.",
+      "supersedes": [],
+      "draft": "docs/contribution-issues/12-independent-23.md",
       "references": [
         "time",
         "window"
-      ],
-      "libraries": "Standard library plus existing NumPy/Rasterio; optional psutil in a benchmark extra if justified for portable RSS reporting.",
-      "draft": "docs/contribution-issues/23-eo-roadmap-23.md"
+      ]
     }
   ],
   "references": {
@@ -1101,6 +451,42 @@
     "time": [
       "Python time documentation",
       "https://docs.python.org/3/library/time.html"
+    ]
+  },
+  "superseded": {
+    "1": [
+      2,
+      4
+    ],
+    "7": [
+      6
+    ],
+    "10": [
+      9
+    ],
+    "12": [
+      11
+    ],
+    "13": [
+      11
+    ],
+    "14": [
+      11
+    ],
+    "16": [
+      15
+    ],
+    "17": [
+      15
+    ],
+    "18": [
+      5
+    ],
+    "20": [
+      19
+    ],
+    "21": [
+      19
     ]
   }
 }

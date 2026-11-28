@@ -89,9 +89,15 @@ Discuss an issue before substantial work. Contributions need tests, public API
 types, documentation and source attribution where applicable.
 
 The [roadmap](docs/roadmap.md) separates this foundation from future public issue
-work: acquisition (Sentinel-2, Landsat, VIIRS and STAC), tiling, cloud masking,
+work: acquisition (Sentinel-2, Landsat and VIIRS), tiling/reconstruction, cloud masking,
 spectral indices, multisensor fusion, polygonization and replay. None is currently
-implemented. No orchestration, model training or distributed runtime is planned
+implemented. All twelve contributions are independent and may progress simultaneously;
+no issue depends on another unfinished contribution, eo-models, eo-workflows or
+any other LeoTrek repository. Assigned leaf directories own their implementation,
+tests/fixtures, examples and documentation. Use existing foundation utilities and
+established third-party libraries directly. Optional dependencies stay in local
+requirements files; see [development](docs/development.md) for isolated installation
+and testing commands. No orchestration, model training or distributed runtime is planned
 in this initial scope.
 
 ## License and release status

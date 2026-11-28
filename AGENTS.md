@@ -15,3 +15,15 @@
   python -m build before completion; report any checks that could not run.
 - Update relevant documentation and CHANGELOG.md for public behavior changes.
 - Never publish packages or claim public release approval without explicit authorization.
+- All twelve roadmap contributions must be independently installable, executable
+  and testable against the current foundation; no dependency on another open issue.
+- Do not depend on eo-models, eo-workflows or any other LeoTrek repository/package.
+- Treat assigned leaf implementation/test/example/documentation directories as
+  ownership boundaries; use private fixtures and small duplicated adapters if needed.
+- Use established third-party libraries directly instead of unfinished contributions.
+- Isolate optional dependencies in the assigned directory's requirements.txt and
+  requirements-test.txt; document installation, licensing and resource/platform costs.
+- Avoid routine edits to pyproject.toml, central CLI, parent initialization, global
+  configuration/fixtures and CI; keep optional imports local and the base lightweight.
+- Preserve issue history; assigned, discussed or PR-linked issues require maintainer
+  review before closure or material scope changes. Audit before GitHub publication.

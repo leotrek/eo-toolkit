@@ -1,0 +1,445 @@
+[
+  {
+    "ordinal": 1,
+    "key": "eo-roadmap-01",
+    "number": 1,
+    "title": "Implement a generic STAC catalog client",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/1",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "earth-observation",
+      "advanced"
+    ],
+    "milestone": "v0.2.0 EO Acquisition",
+    "dependencies": []
+  },
+  {
+    "ordinal": 2,
+    "key": "eo-roadmap-02",
+    "number": 2,
+    "title": "Implement Sentinel-2 imagery acquisition",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/2",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "earth-observation",
+      "advanced",
+      "sentinel-2",
+      "optical"
+    ],
+    "milestone": "v0.2.0 EO Acquisition",
+    "dependencies": [
+      1
+    ]
+  },
+  {
+    "ordinal": 3,
+    "key": "eo-roadmap-03",
+    "number": 3,
+    "title": "Implement VIIRS active fire data acquisition",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/3",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "earth-observation",
+      "intermediate",
+      "wildfire",
+      "thermal"
+    ],
+    "milestone": "v0.2.0 EO Acquisition",
+    "dependencies": []
+  },
+  {
+    "ordinal": 4,
+    "key": "eo-roadmap-04",
+    "number": 4,
+    "title": "Implement Landsat imagery acquisition",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/4",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "acquisition",
+      "earth-observation",
+      "advanced",
+      "landsat",
+      "optical",
+      "thermal"
+    ],
+    "milestone": "v0.2.0 EO Acquisition",
+    "dependencies": [
+      1,
+      2
+    ]
+  },
+  {
+    "ordinal": 5,
+    "key": "eo-roadmap-05",
+    "number": 5,
+    "title": "Implement memory-efficient raster tiling",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/5",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "earth-observation",
+      "intermediate",
+      "geospatial",
+      "edge-computing",
+      "space-computing"
+    ],
+    "milestone": "v0.3.0 EO Preprocessing",
+    "dependencies": []
+  },
+  {
+    "ordinal": 6,
+    "key": "eo-roadmap-06",
+    "number": 6,
+    "title": "Implement multispectral band selection",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/6",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "earth-observation",
+      "beginner",
+      "optical",
+      "good first issue"
+    ],
+    "milestone": "v0.3.0 EO Preprocessing",
+    "dependencies": []
+  },
+  {
+    "ordinal": 7,
+    "key": "eo-roadmap-07",
+    "number": 7,
+    "title": "Implement EO raster normalization",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/7",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "earth-observation",
+      "intermediate",
+      "optical",
+      "thermal",
+      "edge-computing"
+    ],
+    "milestone": "v0.3.0 EO Preprocessing",
+    "dependencies": []
+  },
+  {
+    "ordinal": 8,
+    "key": "eo-roadmap-08",
+    "number": 8,
+    "title": "Implement Sentinel-2 cloud and cloud-shadow masking",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/8",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "earth-observation",
+      "intermediate",
+      "sentinel-2",
+      "optical",
+      "wildfire"
+    ],
+    "milestone": "v0.3.0 EO Preprocessing",
+    "dependencies": [
+      9
+    ]
+  },
+  {
+    "ordinal": 9,
+    "key": "eo-roadmap-09",
+    "number": 9,
+    "title": "Implement multispectral raster resampling",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/9",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "earth-observation",
+      "intermediate",
+      "geospatial",
+      "optical",
+      "thermal"
+    ],
+    "milestone": "v0.3.0 EO Preprocessing",
+    "dependencies": []
+  },
+  {
+    "ordinal": 10,
+    "key": "eo-roadmap-10",
+    "number": 10,
+    "title": "Implement raster reprojection utilities",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/10",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "preprocessing",
+      "earth-observation",
+      "advanced",
+      "geospatial",
+      "edge-computing"
+    ],
+    "milestone": "v0.3.0 EO Preprocessing",
+    "dependencies": [
+      9
+    ]
+  },
+  {
+    "ordinal": 11,
+    "key": "eo-roadmap-11",
+    "number": 11,
+    "title": "Implement Normalized Difference Vegetation Index (NDVI)",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/11",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "earth-observation",
+      "beginner",
+      "optical",
+      "good first issue"
+    ],
+    "milestone": "v0.4.0 Spectral Analysis",
+    "dependencies": []
+  },
+  {
+    "ordinal": 12,
+    "key": "eo-roadmap-12",
+    "number": 12,
+    "title": "Implement Normalized Burn Ratio (NBR)",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/12",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "earth-observation",
+      "beginner",
+      "optical",
+      "wildfire",
+      "good first issue"
+    ],
+    "milestone": "v0.4.0 Spectral Analysis",
+    "dependencies": []
+  },
+  {
+    "ordinal": 13,
+    "key": "eo-roadmap-13",
+    "number": 13,
+    "title": "Implement Differenced Normalized Burn Ratio (dNBR)",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/13",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "earth-observation",
+      "intermediate",
+      "optical",
+      "wildfire"
+    ],
+    "milestone": "v0.4.0 Spectral Analysis",
+    "dependencies": [
+      12
+    ]
+  },
+  {
+    "ordinal": 14,
+    "key": "eo-roadmap-14",
+    "number": 14,
+    "title": "Implement Normalized Difference Moisture Index (NDMI)",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/14",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "spectral-indices",
+      "earth-observation",
+      "beginner",
+      "optical",
+      "wildfire",
+      "good first issue"
+    ],
+    "milestone": "v0.4.0 Spectral Analysis",
+    "dependencies": []
+  },
+  {
+    "ordinal": 15,
+    "key": "eo-roadmap-15",
+    "number": 15,
+    "title": "Implement spatial alignment of multisensor EO imagery",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/15",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "data-fusion",
+      "earth-observation",
+      "advanced",
+      "geospatial",
+      "optical",
+      "thermal"
+    ],
+    "milestone": "v0.5.0 Multisensor Fusion",
+    "dependencies": [
+      9,
+      10
+    ]
+  },
+  {
+    "ordinal": 16,
+    "key": "eo-roadmap-16",
+    "number": 16,
+    "title": "Implement temporal matching of EO observations",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/16",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "data-fusion",
+      "earth-observation",
+      "intermediate",
+      "optical",
+      "thermal"
+    ],
+    "milestone": "v0.5.0 Multisensor Fusion",
+    "dependencies": []
+  },
+  {
+    "ordinal": 17,
+    "key": "eo-roadmap-17",
+    "number": 17,
+    "title": "Implement optical and thermal raster stacking",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/17",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "data-fusion",
+      "earth-observation",
+      "intermediate",
+      "geospatial",
+      "optical",
+      "thermal"
+    ],
+    "milestone": "v0.5.0 Multisensor Fusion",
+    "dependencies": [
+      15
+    ]
+  },
+  {
+    "ordinal": 18,
+    "key": "eo-roadmap-18",
+    "number": 18,
+    "title": "Implement georeferenced tile reconstruction",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/18",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "earth-observation",
+      "advanced",
+      "geospatial",
+      "edge-computing"
+    ],
+    "milestone": "v0.6.0 Geospatial Products",
+    "dependencies": [
+      5
+    ]
+  },
+  {
+    "ordinal": 19,
+    "key": "eo-roadmap-19",
+    "number": 19,
+    "title": "Implement raster mask polygonization",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/19",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "earth-observation",
+      "intermediate",
+      "geospatial",
+      "wildfire"
+    ],
+    "milestone": "v0.6.0 Geospatial Products",
+    "dependencies": []
+  },
+  {
+    "ordinal": 20,
+    "key": "eo-roadmap-20",
+    "number": 20,
+    "title": "Implement geographic area calculation",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/20",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "earth-observation",
+      "intermediate",
+      "geospatial",
+      "wildfire"
+    ],
+    "milestone": "v0.6.0 Geospatial Products",
+    "dependencies": []
+  },
+  {
+    "ordinal": 21,
+    "key": "eo-roadmap-21",
+    "number": 21,
+    "title": "Implement GeoJSON export utilities",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/21",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "postprocessing",
+      "earth-observation",
+      "intermediate",
+      "geospatial"
+    ],
+    "milestone": "v0.6.0 Geospatial Products",
+    "dependencies": [
+      19
+    ]
+  },
+  {
+    "ordinal": 22,
+    "key": "eo-roadmap-22",
+    "number": 22,
+    "title": "Implement historical EO dataset replay",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/22",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "simulation",
+      "earth-observation",
+      "advanced",
+      "validation",
+      "edge-computing",
+      "space-computing"
+    ],
+    "milestone": "v0.7.0 Replay and Benchmarking",
+    "dependencies": []
+  },
+  {
+    "ordinal": 23,
+    "key": "eo-roadmap-23",
+    "number": 23,
+    "title": "Implement EO data processing benchmarks",
+    "url": "https://github.com/leotrek/eo-toolkit/issues/23",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "benchmark",
+      "earth-observation",
+      "intermediate",
+      "testing",
+      "validation",
+      "edge-computing",
+      "space-computing"
+    ],
+    "milestone": "v0.7.0 Replay and Benchmarking",
+    "dependencies": []
+  }
+]

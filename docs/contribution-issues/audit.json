@@ -1,0 +1,83 @@
+{
+  "repository": "leotrek/eo-toolkit",
+  "active": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11,
+    15,
+    19,
+    22,
+    23
+  ],
+  "superseded": [
+    {
+      "number": 1,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/1",
+      "state": "closed"
+    },
+    {
+      "number": 7,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/7",
+      "state": "closed"
+    },
+    {
+      "number": 10,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/10",
+      "state": "closed"
+    },
+    {
+      "number": 12,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/12",
+      "state": "closed"
+    },
+    {
+      "number": 13,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/13",
+      "state": "closed"
+    },
+    {
+      "number": 14,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/14",
+      "state": "closed"
+    },
+    {
+      "number": 16,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/16",
+      "state": "closed"
+    },
+    {
+      "number": 17,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/17",
+      "state": "closed"
+    },
+    {
+      "number": 18,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/18",
+      "state": "closed"
+    },
+    {
+      "number": 20,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/20",
+      "state": "closed"
+    },
+    {
+      "number": 21,
+      "url": "https://github.com/leotrek/eo-toolkit/issues/21",
+      "state": "closed"
+    }
+  ],
+  "maintainer_review": {},
+  "verified_at": "2026-11-28T09:22:50.196999+00:00",
+  "foundation_api_changes": [],
+  "open_issue_dependencies": [],
+  "beginner_entry_points": [
+    6,
+    11
+  ],
+  "beginner_labels_verified_at": "2026-11-28T09:26:22.357541+00:00"
+}

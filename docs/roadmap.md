@@ -2,91 +2,80 @@
 
 ## Implemented foundation
 
-Local GeoTIFF I/O, selected bands and integer windows; typed raster metadata;
-header-only CLI inspection; synthetic tests; packaging and quality checks.
+Local GeoTIFF reads/writes, selected bands and integer windows; typed raster
+metadata, CRS/affine/nodata/descriptions and strict JSON serialization; common
+exceptions and header-only CLI. Existing APIs and CI are preserved.
 
-## Contribution roadmap — not implemented
+## Twelve independent contributions — not implemented
 
-The issues below describe future public contribution work. An issue link does not
-mean the capability has been implemented. Dependencies are prerequisites for the
-scope described in each issue; some kernels can be developed before their
-integration dependencies. Milestones group capabilities, not delivery dates or a
-strict chronological implementation order (cloud masking needs resampling within
-the same milestone). No contributors are assigned.
+All contributions can progress simultaneously. None depends on another open issue,
+eo-models, eo-workflows or any other LeoTrek repository. Each uses the current
+foundation or established third-party libraries directly. Every assigned directory
+owns its implementation, tests/fixtures, examples, optional dependency files and
+[documentation](contributions/). Milestones are parallel technical categories.
 
-### v0.2.0 EO Acquisition
+### EO Data Acquisition
 
-| Issue | Contribution | Dependencies |
+| Issue | Contribution | Implementation directory |
 | --- | --- | --- |
-| [#1](https://github.com/leotrek/eo-toolkit/issues/1) | Implement a generic STAC catalog client | None |
-| [#2](https://github.com/leotrek/eo-toolkit/issues/2) | Implement Sentinel-2 imagery acquisition | [#1](https://github.com/leotrek/eo-toolkit/issues/1) |
-| [#3](https://github.com/leotrek/eo-toolkit/issues/3) | Implement VIIRS active fire data acquisition | None |
-| [#4](https://github.com/leotrek/eo-toolkit/issues/4) | Implement Landsat imagery acquisition | [#1](https://github.com/leotrek/eo-toolkit/issues/1), [#2](https://github.com/leotrek/eo-toolkit/issues/2) |
+| [#2](https://github.com/leotrek/eo-toolkit/issues/2) | Sentinel-2 data acquisition | `src/eo_toolkit/acquisition/sentinel2/` |
+| [#4](https://github.com/leotrek/eo-toolkit/issues/4) | Landsat data acquisition | `src/eo_toolkit/acquisition/landsat/` |
+| [#3](https://github.com/leotrek/eo-toolkit/issues/3) | VIIRS active fire data acquisition | `src/eo_toolkit/acquisition/viirs/` |
 
-### v0.3.0 EO Preprocessing
+### EO Preprocessing
 
-| Issue | Contribution | Dependencies |
+| Issue | Contribution | Implementation directory |
 | --- | --- | --- |
-| [#5](https://github.com/leotrek/eo-toolkit/issues/5) | Implement memory-efficient raster tiling | None |
-| [#6](https://github.com/leotrek/eo-toolkit/issues/6) | Implement multispectral band selection | None |
-| [#7](https://github.com/leotrek/eo-toolkit/issues/7) | Implement EO raster normalization | None |
-| [#8](https://github.com/leotrek/eo-toolkit/issues/8) | Implement Sentinel-2 cloud and cloud-shadow masking | [#9](https://github.com/leotrek/eo-toolkit/issues/9) |
-| [#9](https://github.com/leotrek/eo-toolkit/issues/9) | Implement multispectral raster resampling | None |
-| [#10](https://github.com/leotrek/eo-toolkit/issues/10) | Implement raster reprojection utilities | [#9](https://github.com/leotrek/eo-toolkit/issues/9) |
+| [#5](https://github.com/leotrek/eo-toolkit/issues/5) | memory-efficient raster tiling and reconstruction | `src/eo_toolkit/preprocessing/tiling/` |
+| [#6](https://github.com/leotrek/eo-toolkit/issues/6) | multispectral image preprocessing | `src/eo_toolkit/preprocessing/multispectral/` |
+| [#8](https://github.com/leotrek/eo-toolkit/issues/8) | cloud and cloud-shadow masking | `src/eo_toolkit/preprocessing/cloud_masking/` |
 
-### v0.4.0 Spectral Analysis
+### Spectral Analysis
 
-| Issue | Contribution | Dependencies |
+| Issue | Contribution | Implementation directory |
 | --- | --- | --- |
-| [#11](https://github.com/leotrek/eo-toolkit/issues/11) | Implement Normalized Difference Vegetation Index (NDVI) | None |
-| [#12](https://github.com/leotrek/eo-toolkit/issues/12) | Implement Normalized Burn Ratio (NBR) | None |
-| [#13](https://github.com/leotrek/eo-toolkit/issues/13) | Implement Differenced Normalized Burn Ratio (dNBR) | [#12](https://github.com/leotrek/eo-toolkit/issues/12) |
-| [#14](https://github.com/leotrek/eo-toolkit/issues/14) | Implement Normalized Difference Moisture Index (NDMI) | None |
+| [#11](https://github.com/leotrek/eo-toolkit/issues/11) | spectral indices for EO imagery | `src/eo_toolkit/spectral/indices/` |
 
-### v0.5.0 Multisensor Fusion
+### Geospatial Transformations
 
-| Issue | Contribution | Dependencies |
+| Issue | Contribution | Implementation directory |
 | --- | --- | --- |
-| [#15](https://github.com/leotrek/eo-toolkit/issues/15) | Implement spatial alignment of multisensor EO imagery | [#9](https://github.com/leotrek/eo-toolkit/issues/9), [#10](https://github.com/leotrek/eo-toolkit/issues/10) |
-| [#16](https://github.com/leotrek/eo-toolkit/issues/16) | Implement temporal matching of EO observations | None |
-| [#17](https://github.com/leotrek/eo-toolkit/issues/17) | Implement optical and thermal raster stacking | [#15](https://github.com/leotrek/eo-toolkit/issues/15) |
+| [#9](https://github.com/leotrek/eo-toolkit/issues/9) | geospatial raster transformations | `src/eo_toolkit/preprocessing/transformations/` |
 
-### v0.6.0 Geospatial Products
+### Multisensor Data Preparation
 
-| Issue | Contribution | Dependencies |
+| Issue | Contribution | Implementation directory |
 | --- | --- | --- |
-| [#18](https://github.com/leotrek/eo-toolkit/issues/18) | Implement georeferenced tile reconstruction | [#5](https://github.com/leotrek/eo-toolkit/issues/5) |
-| [#19](https://github.com/leotrek/eo-toolkit/issues/19) | Implement raster mask polygonization | None |
-| [#20](https://github.com/leotrek/eo-toolkit/issues/20) | Implement geographic area calculation | None |
-| [#21](https://github.com/leotrek/eo-toolkit/issues/21) | Implement GeoJSON export utilities | [#19](https://github.com/leotrek/eo-toolkit/issues/19) |
+| [#15](https://github.com/leotrek/eo-toolkit/issues/15) | multisensor EO data preparation | `src/eo_toolkit/fusion/multisensor/` |
 
-### v0.7.0 Replay and Benchmarking
+### Geospatial Products
 
-| Issue | Contribution | Dependencies |
+| Issue | Contribution | Implementation directory |
 | --- | --- | --- |
-| [#22](https://github.com/leotrek/eo-toolkit/issues/22) | Implement historical EO dataset replay | None |
-| [#23](https://github.com/leotrek/eo-toolkit/issues/23) | Implement EO data processing benchmarks | None |
+| [#19](https://github.com/leotrek/eo-toolkit/issues/19) | geospatial feature extraction | `src/eo_toolkit/postprocessing/features/` |
 
-## Contribution standards and scope
+### Data Replay and Benchmarking
 
-Every capability needs public API types, deterministic offline tests, usage/API
-documentation, dependency review and source attribution. Preserve geospatial
-metadata and nodata, avoid unnecessary allocations and document memory limits.
-Keep ARM64/AMD64 portability and constrained hardware in mind without claiming
-untested device support. Follow [CONTRIBUTING.md](../CONTRIBUTING.md).
+| Issue | Contribution | Implementation directory |
+| --- | --- | --- |
+| [#22](https://github.com/leotrek/eo-toolkit/issues/22) | historical EO data replay | `src/eo_toolkit/replay/historical/` |
+| [#23](https://github.com/leotrek/eo-toolkit/issues/23) | EO processing performance benchmarking | `benchmarks/eo_processing/` |
 
-Wildfire motivates the initial use case; APIs should remain useful for flood,
-maritime and vegetation applications. Orchestration, training frameworks,
-distributed runtimes and satellite scheduling remain outside this roadmap.
-Public release requires LeoTrek AI GmbH approval; no automatic PyPI publishing.
+## Boundaries and maintenance
 
-## Roadmap maintenance
+See [architecture](architecture.md) for existing shared interfaces and geospatial
+conventions and [development](development.md) for isolated dependency/test commands.
+Do not add shared infrastructure or depend on unfinished domain modules. Small
+private adapters and fixtures may be duplicated to preserve independence.
+Tests must use deterministic synthetic data and mocked services; no internet,
+credentials, external imagery or specialized hardware. Benchmark measurements
+are opt-in; no unmeasured device claims. ML, orchestration, distributed execution,
+satellite scheduling/network simulation and proprietary integrations are outside scope.
 
-Individual issue bodies and their manifest are in [contribution-issues/](contribution-issues/).
-[Published records](contribution-issues/published.json) store actual issue numbers,
-URLs, labels, milestones and dependencies. The
-[publisher](../scripts/publish_contribution_issues.py) checks all open and closed
-issues by stable marker and exact title, preserves existing labels, creates only
-missing labels/milestones/issues, and reconciles bodies/dependencies. Run one
-publisher at a time with authenticated `gh`; see the maintenance README before
-rerunning, since marked issue descriptions are managed by these drafts.
+The [issue specifications](contribution-issues/),
+[verified publication record](contribution-issues/published.json)
+and [consolidation audit](contribution-issues/audit.json) retain actual issue identities
+and superseded history. Archived drafts are historical, not current requirements.
+The authenticated publisher audits before writes and protects assigned, discussed
+or PR-linked issues. Run one publisher at a time; see its README.
+No package publication or public release approval is implied.
