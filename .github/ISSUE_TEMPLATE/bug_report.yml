@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a reproducible defect
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected behavior
+      description: Include a minimal synthetic example; do not upload sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Package, Python, Rasterio/GDAL versions, OS and architecture.
+    validations:
+      required: true

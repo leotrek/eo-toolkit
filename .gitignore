@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# eo-toolkit local verification
+.venv/
+.ruff_cache/
+.mypy_cache/
+coverage.xml
+htmlcov/
+dist/
