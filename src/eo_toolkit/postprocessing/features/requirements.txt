@@ -1,0 +1,6 @@
+# Optional runtime dependencies for eo_toolkit.postprocessing.features (#19).
+# Install with: python -m pip install -r src/eo_toolkit/postprocessing/features/requirements.txt
+# shapely: BSD-3-Clause (bundles GEOS, LGPL-2.1) - geometry validation, repair, simplification
+# pyproj: MIT (bundles PROJ, MIT) - geodesic area, CRS inspection, WGS84 transformation
+shapely>=2.0,<3
+pyproj>=3.6,<4
