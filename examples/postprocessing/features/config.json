@@ -1,0 +1,14 @@
+{
+  "foreground_classes": [1, 2],
+  "connectivity": 4,
+  "min_area_m2": 10000,
+  "simplify_m": null,
+  "precision": 7,
+  "confidence": {"1": 0.92, "2": 0.81},
+  "acquisition": {
+    "sensor": "synthetic",
+    "platform": "example",
+    "acquired_at": "2026-08-01T18:30:00+00:00",
+    "product_id": "SYNTHETIC_FLOOD_MASK"
+  }
+}
