@@ -1,7 +1,17 @@
-# geospatial raster transformations
+# Geospatial raster transformations: tests
 
-Reserved ownership boundary for [#9](https://github.com/leotrek/eo-toolkit/issues/9).
-No domain functionality is implemented here yet.
+Offline tests for [#9](https://github.com/leotrek/eo-toolkit/issues/9) with tiny
+synthetic GeoTIFFs written by the private `write_tif` fixture (`conftest.py`).
 
-See [docs/contributions/preprocessing-transformations.md](../../../../docs/contributions/preprocessing-transformations.md) for scope, contracts and independent installation/testing.
-Keep implementation, fixtures and examples local to the assigned directories.
+```bash
+python -m pytest -o addopts= tests/unit/preprocessing/transformations
+```
+
+- `test_transform_values.py`: hand-computed nearest/average results, constant and
+  gradient rasters against direct Rasterio, reprojection control values,
+  categorical integrity, nodata islands, uncovered areas, internal masks,
+  multiple bands and metadata round trips.
+- `test_transform_errors.py`: invalid grids, CRS, resolution, memory limits,
+  resampling methods, nodata collisions, overwrite refusal and cleanup.
+- `test_transform_bounded.py`: the memory limit reaches GDAL, reads happen in
+  bounded strips and the source is never read whole.

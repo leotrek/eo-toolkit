@@ -1,0 +1,6 @@
+{
+  "resample_10m_to_20m": {"resolution": 20, "resampling": "average"},
+  "reproject_to_wgs84": {"dst_crs": "EPSG:4326", "resampling": "bilinear"},
+  "align_classes_to_reference": {"resampling": "nearest", "categorical": true},
+  "warp_mem_limit_mb": 64
+}
