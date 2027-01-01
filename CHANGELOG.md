@@ -2,6 +2,13 @@
 
 ## 0.1.0 — Unreleased
 
+- Added geospatial raster transformations (#9) in
+  `eo_toolkit.preprocessing.transformations`: `transform_raster` resamples,
+  reprojects or aligns local GeoTIFFs to an explicit reference grid or a computed
+  CRS/resolution with Rasterio/GDAL, in bounded-memory strips. Nodata, internal
+  masks, band order and descriptions are preserved; categorical rasters use
+  nearest only. No new dependencies.
+
 - Added geospatial feature extraction (#19) in `eo_toolkit.postprocessing.features`:
   lazy polygonization of categorical GeoTIFFs and arrays, geodesic/equal-area
   polygon areas, streamed RFC 7946 GeoJSON export and an end-to-end
