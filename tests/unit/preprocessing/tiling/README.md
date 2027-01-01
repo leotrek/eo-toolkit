@@ -1,7 +1,6 @@
-# memory-efficient raster tiling and reconstruction
+# Raster tiling and reconstruction
 
-Reserved ownership boundary for [#5](https://github.com/leotrek/eo-toolkit/issues/5).
-No domain functionality is implemented here yet.
+Run `python -m pytest -o addopts= tests/unit/preprocessing/tiling` from the
+repository root. These tests use private, synthetic GeoTIFFs.
 
-See [docs/contributions/preprocessing-tiling.md](../../../../docs/contributions/preprocessing-tiling.md) for scope, contracts and independent installation/testing.
-Keep implementation, fixtures and examples local to the assigned directories.
+See the [API, offline example and resource costs](../../../../docs/contributions/preprocessing-tiling.md).
