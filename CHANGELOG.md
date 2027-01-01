@@ -2,6 +2,11 @@
 
 ## 0.1.0 — Unreleased
 
+- Added `iter_tiles` and `reconstruct_tiles` in `eo_toolkit.preprocessing.tiling`
+  (#5). Process local GeoTIFFs in clipped windows, serialize individual tiles
+  and rebuild a product with explicit overlap rules and separate per-band
+  counts for uncovered and invalid pixels. No new dependencies.
+
 - Added geospatial raster transformations (#9) in
   `eo_toolkit.preprocessing.transformations`: `transform_raster` resamples,
   reprojects or aligns local GeoTIFFs to an explicit reference grid or a computed

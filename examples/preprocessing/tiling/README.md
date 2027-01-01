@@ -1,7 +1,7 @@
-# memory-efficient raster tiling and reconstruction
+# Raster tiling and reconstruction
 
-Reserved ownership boundary for [#5](https://github.com/leotrek/eo-toolkit/issues/5).
-No domain functionality is implemented here yet.
+Run `python examples/preprocessing/tiling/round_trip.py` from the repository root.
+The example creates a small rotated raster in a temporary directory, reverses
+the band order and checks the reconstructed values and metadata.
 
-See [docs/contributions/preprocessing-tiling.md](../../../docs/contributions/preprocessing-tiling.md) for scope, contracts and independent installation/testing.
-Keep implementation, fixtures and examples local to the assigned directories.
+See the [API, offline example and resource costs](../../../docs/contributions/preprocessing-tiling.md).
